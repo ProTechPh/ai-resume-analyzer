@@ -1,0 +1,4 @@
+// Utility function to generate a session ID for temporary session management
+export const generateSessionId = (): string => {
+  return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+};
