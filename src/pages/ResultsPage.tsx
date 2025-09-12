@@ -1,17 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAnalysis } from '../context';
 import { ScoreCard, RecommendationsList } from '../components/results';
+import { JobRecommendations } from '../components/jobs';
 import { exportAnalysisResults } from '../utils/exportUtils';
+import type { JobMatchingOptions } from '../types';
 import { 
   ArrowLeftIcon,
-  DocumentArrowDownIcon
+  DocumentArrowDownIcon,
+  BriefcaseIcon
 } from '@heroicons/react/24/outline';
 
 const ResultsPage: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useAnalysis();
+  const [showJobRecommendations, setShowJobRecommendations] = useState(false);
 
   // If no analysis results, redirect to upload
   if (!state.analysisResults || !state.sessionId) {
@@ -32,6 +36,15 @@ const ResultsPage: React.FC = () => {
   const { analysisResults } = state;
   const highPriorityRecommendations = analysisResults.recommendations.filter(r => r.priority === 'high');
   const mediumPriorityRecommendations = analysisResults.recommendations.filter(r => r.priority === 'medium');
+
+  // Job matching options based on analysis results
+  const jobMatchingOptions: JobMatchingOptions = {
+    userSkills: analysisResults.skillsAnalysis.detectedSkills,
+    experienceLevel: 'mid', // This could be inferred from the resume analysis
+    jobTypes: ['full_time', 'part_time', 'contract'],
+    preferRemote: false,
+    maxDistance: 25,
+  };
 
   const handleViewDetailedReport = () => {
     navigate('/detailed-report');
@@ -84,6 +97,14 @@ const ResultsPage: React.FC = () => {
         </div>
         
         <div className="flex items-center space-x-3">
+          <button 
+            onClick={() => setShowJobRecommendations(!showJobRecommendations)}
+            className="btn-secondary inline-flex items-center space-x-2"
+          >
+            <BriefcaseIcon className="w-4 h-4" />
+            <span>{showJobRecommendations ? 'Hide' : 'Show'} Job Recommendations</span>
+          </button>
+          
           <button 
             onClick={() => handleExportResults('pdf')}
             className="btn-primary inline-flex items-center space-x-2"
@@ -262,6 +283,39 @@ const ResultsPage: React.FC = () => {
           </div>
         </div>
       </div>
+      
+      {/* Job Recommendations Section */}
+      {showJobRecommendations && (
+        <div className="mt-12">
+          <div className="border-t border-gray-200 pt-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center space-x-2">
+                  <BriefcaseIcon className="w-6 h-6 text-blue-600" />
+                  <span>Job Recommendations</span>
+                </h2>
+                <p className="text-gray-600 mt-1">
+                  Based on your resume analysis and detected skills
+                </p>
+              </div>
+              <button
+                onClick={() => navigate('/job-search')}
+                className="btn-secondary"
+              >
+                View All Jobs
+              </button>
+            </div>
+            
+            <JobRecommendations
+              userSkills={analysisResults.skillsAnalysis.detectedSkills}
+              options={jobMatchingOptions}
+              onJobSave={(job) => {
+                toast.success(`Saved job: ${job.title}`);
+              }}
+            />
+          </div>
+        </div>
+      )}
       
       {/* Analysis Info */}
       <div className="text-center text-sm text-gray-500 pt-8 border-t border-gray-200">

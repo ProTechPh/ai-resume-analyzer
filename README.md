@@ -120,14 +120,19 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 - ❌ Poor ATS (Applicant Tracking System) compatibility
 - ❌ Inconsistent formatting and structure across resumes
 - ❌ Missing industry-specific keywords and skills
+- ❌ Limited access to relevant job opportunities
+- ❌ Time-consuming job search across multiple platforms
 
 **Solution Approach**:
-- ✅ AI-powered comprehensive resume analysis using Function Network API
+- ✅ AI-powered comprehensive resume analysis using Openrouter API
 - ✅ Real-time scoring across multiple professional categories
 - ✅ Personalized, actionable improvement recommendations
 - ✅ ATS compatibility validation and optimization
 - ✅ Industry-specific insights and trending skills analysis
 - ✅ Professional formatting and structure guidance
+- ✅ Multi-platform job search across 18+ premium sources
+- ✅ Curated job recommendations with intelligent matching
+- ✅ Advanced filtering with 25+ criteria options
 
 ## 🚀 Key Features
 
@@ -138,24 +143,43 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 - Intelligent content parsing for various resume layouts
 
 ### 🤖 **AI-Powered Analysis Engine**
-- Advanced AI analysis using **Function Network API**
+- Advanced AI analysis using **Openrouter API**
 - Intelligent content evaluation and scoring algorithms
 - Natural language processing for skills and experience assessment
 - Industry-standard resume evaluation criteria
 
-### 📊 **Comprehensive Scoring System**
+### 📊 **Comprehensive Analysis & Job Search System**
 - **Overall Score**: Holistic resume evaluation (0-100)
 - **Content Quality**: Writing quality, clarity, and impact
 - **Formatting & Structure**: Visual presentation and organization
 - **ATS Compatibility**: Applicant Tracking System optimization
 - **Skills Assessment**: Technical and soft skills evaluation
 - **Experience Relevance**: Work history and achievement analysis
+- **Job Market Alignment**: How well your skills match current opportunities
 
-### 🎯 **Personalized Recommendations**
+### 🎯 **Personalized Recommendations & Job Matching**
 - **Priority-based suggestions**: High, medium, and low impact improvements
 - **Actionable feedback**: Specific, implementable recommendations
 - **Category-specific advice**: Targeted improvements for each resume section
 - **Industry-tailored suggestions**: Role and field-specific guidance
+- **Job opportunity recommendations**: Curated matches based on your profile
+- **Skills gap analysis**: Identify missing skills for target roles
+
+### 💼 **Multi-Platform Job Search**
+- Search across **18+ premium job platforms** simultaneously
+- Access **LinkedIn, Glassdoor, Indeed** and exclusive sources
+- **Curated top 5 recommendations** based on your skills
+- **Advanced filtering** with 25+ criteria options
+- **Real-time job matching** with skills-based algorithms
+- **Quality over quantity** approach for better results
+
+### 🎯 **Smart Job Matching**
+- **Skills-based matching** algorithm for precise results
+- **Experience level compatibility** assessment
+- **Location-based filtering** with distance preferences
+- **Salary range matching** with market insights
+- **Company size and type** preferences
+- **Technology stack alignment** for technical roles
 
 ### 🔍 **ATS Compatibility Engine**
 - Keyword optimization analysis
@@ -169,11 +193,14 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 - Industry-relevant skills suggestions
 - Skills-to-experience matching analysis
 
-### 🏢 **Industry Intelligence**
+### 🏢 **Industry Intelligence & Job Market Insights**
 - Industry-specific recommendations
 - Trending skills and technologies
 - Market demand insights
 - Career progression suggestions
+- **Real-time job market analysis**
+- **Salary benchmarking** for your skill level
+- **Geographic job market trends**
 
 ### 📱 **User Experience Features**
 - **Mobile-first responsive design**
@@ -209,10 +236,20 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 - **Custom file processors** - Optimized text extraction utilities
 
 ### **AI & Machine Learning Integration**
-- **OpenAI SDK** - Integration with advanced AI models
-- **Function Network API** - Specialized AI services for resume analysis
+- **Openrouter API** - Integration with advanced AI models
+- **Openrouter API** - Specialized AI services for resume analysis
 - **Custom AI service layer** - Tailored resume analysis algorithms
 - **Intelligent text processing** - NLP for content evaluation
+- **Job matching algorithms** - Skills-based job recommendation engine
+- **Real-time analysis** - Instant resume evaluation and job matching
+
+### **Job Search & Matching**
+- **Multi-platform search** - Search across LinkedIn, Glassdoor, Indeed, and 15+ other premium sources
+- **Smart job matching** - AI-powered algorithm matches your skills to relevant opportunities
+- **Advanced filtering** - Filter by 25+ criteria including tech stack, salary, location, company size
+- **Curated recommendations** - Receive exactly 5 highest-quality job matches
+- **Real-time processing** - No data storage, immediate job search results
+- **Skills-based matching** - Match jobs based on your exact skill set and experience level
 
 ### **Testing & Quality Assurance**
 - **Vitest** - Fast unit test runner
@@ -248,7 +285,7 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 - **Node.js** (version 18.0 or higher)
 - **npm** (version 9.0 or higher)
 - **Git** for version control
-- **Function Network API key** (for AI analysis)
+- **Openrouter API key** (for AI analysis)
 
 ### **Quick Start**
 
@@ -271,7 +308,7 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
    
    Edit `.env` and add your configuration:
    ```env
-   # Required: Function Network API key for AI analysis
+   # Required: Openrouter API key for AI analysis
    VITE_FXN_API_KEY=your_function_network_api_key_here
    
    # Optional: Additional configuration
@@ -301,7 +338,7 @@ pnpm install
 pnpm dev
 ```
 
-### **Obtaining Function Network API Key**
+### **Obtaining Openrouter API Key**
 
 1. Visit [Function Network](https://function.network)
 2. Create an account or sign in
@@ -313,7 +350,7 @@ pnpm dev
 
 | Variable | Required | Description | Default |
 |----------|----------|-------------|----------|
-| `VITE_FXN_API_KEY` | ✅ | Function Network API key | - |
+| `VITE_FXN_API_KEY` | ✅ | Openrouter API key | - |
 | `VITE_API_BASE_URL` | ❌ | Backend API base URL | - |
 | `VITE_DEBUG_MODE` | ❌ | Enable debug logging | `false` |
 | `VITE_MAX_FILE_SIZE` | ❌ | Maximum file size (bytes) | `10485760` |
@@ -361,14 +398,23 @@ npm run build
 - **Estimated completion time** based on resume complexity
 - **Error handling** with retry options
 
-#### **Step 5: View Comprehensive Results**
+#### **Step 5: View Comprehensive Results & Job Opportunities**
 - **Overall score** with detailed breakdown
 - **Category-specific scores** (Content, Format, ATS, Skills, Experience)
 - **Priority-ranked recommendations** with impact levels
 - **Industry insights** and trending skills
+- **Curated job recommendations** - Top 5 opportunities matching your profile
+- **Job filtering options** - Refine results by location, salary, company type
 - **Before/after comparison** suggestions
 
-#### **Step 6: Export & Save**
+#### **Step 6: Explore Job Opportunities**
+- **Browse curated job matches** based on your resume analysis
+- **Apply advanced filters** - Location, salary, company size, tech stack
+- **View detailed job descriptions** with compatibility scoring
+- **Access premium job sources** - LinkedIn, Glassdoor, Indeed integration
+- **Track application status** and save interesting opportunities
+
+#### **Step 7: Export & Save**
 - **PDF report generation** with professional formatting
 - **JSON data export** for further analysis
 - **Email summary** option
@@ -747,11 +793,14 @@ If you encounter any issues or have questions:
 - [ ] User authentication and session management
 - [ ] Resume history and comparison features
 - [ ] Advanced export options (PDF reports)
-- [ ] Integration with job boards
+- [ ] Enhanced job board integrations
 - [ ] LinkedIn profile integration
 - [ ] Multi-language support
 - [ ] Resume templates and suggestions
 - [ ] Batch analysis for recruiters
+- [ ] Job application tracking
+- [ ] Salary negotiation insights
+- [ ] Interview preparation recommendations
 
 ---
 

@@ -7,13 +7,14 @@
 2. [Resume Upload and Format Support](#resume-upload-and-format-support)
 3. [File Validation and Preview](#file-validation-and-preview)
 4. [AI-Powered Analysis Pipeline](#ai-powered-analysis-pipeline)
-5. [Results Presentation and Visualization](#results-presentation-and-visualization)
-6. [Export Functionality](#export-functionality)
-7. [Error Handling and Accessibility](#error-handling-and-accessibility)
+5. [Job Search and Matching](#job-search-and-matching)
+6. [Results Presentation and Visualization](#results-presentation-and-visualization)
+7. [Export Functionality](#export-functionality)
+8. [Error Handling and Accessibility](#error-handling-and-accessibility)
 
 ## User Workflow Overview
 
-The ai-resume-analyzer application provides a comprehensive user journey from resume upload to actionable insights. The workflow consists of four main stages: upload, analysis, results presentation, and export. Users begin on the UploadPage where they can drag and drop or browse to select their resume file. After successful upload and validation, users proceed to the analysis phase where the AI engine processes the document. The ResultsPage then presents a detailed breakdown of scores and recommendations, culminating in export options for sharing or further use.
+The ai-resume-analyzer application provides a comprehensive user journey from resume upload to actionable insights and job matching. The workflow consists of five main stages: upload, analysis, job search, results presentation, and export. Users begin on the UploadPage where they can drag and drop or browse to select their resume file. After successful upload and validation, users proceed to the analysis phase where the AI engine processes the document. The system then searches across 18+ job platforms simultaneously, applying 25+ filtering criteria to find the most relevant opportunities. The ResultsPage presents both detailed analysis insights and exactly 5 curated job matches, culminating in export options for sharing or further use.
 
 The application uses React Router for navigation between pages, with the primary flow being: UploadPage → AnalysisPage → ResultsPage. State management is handled through the AnalysisContext, which maintains the current analysis session, file data, progress status, and results. This centralized state approach ensures data consistency throughout the user journey and enables features like session persistence.
 
@@ -173,7 +174,70 @@ The AIResumeAnalyzer service conducts comprehensive evaluation across five key c
 4. **Skills Assessment**: Identifies technical and soft skills, gaps in relevant competencies, and alignment with industry standards
 5. **Experience Relevance**: Analyzes work history, achievement descriptions, and career progression
 
-The analysis engine uses the Function Network API to perform natural language processing and pattern recognition on the extracted resume text. It compares the content against industry benchmarks and best practices, generating scores from 0-100 for each category. The system also considers optional parameters like experience level, target industry, and job description to provide more tailored feedback.
+The analysis engine uses the Openrouter API to perform natural language processing and pattern recognition on the extracted resume text. It compares the content against industry benchmarks and best practices, generating scores from 0-100 for each category. The system also considers optional parameters like experience level, target industry, and job description to provide more tailored feedback.
+
+## Job Search and Matching
+
+### Multi-Platform Search Architecture
+
+The job search system searches simultaneously across 18+ premium job platforms including LinkedIn, Glassdoor, Indeed, and 15+ other sources. This comprehensive approach ensures users see the best opportunities from multiple sources in one place, eliminating the need to visit individual job sites.
+
+### Advanced Filtering System
+
+The application applies 25+ filtering criteria to ensure highly relevant job matches:
+
+- **Job Type**: Full-time, part-time, contract, internship
+- **Company Size**: Startup, SMB, enterprise
+- **Tech Stack**: Programming languages, frameworks, tools
+- **Salary Range**: Compensation expectations
+- **Location**: Remote, hybrid, on-site preferences
+- **Experience Level**: Entry, mid-level, senior, executive
+- **Industry**: Technology sector specializations
+
+### Smart Job Matching Algorithm
+
+The AI-powered matching system analyzes job descriptions and compares them to the user's resume content, generating compatibility scores based on:
+
+1. **Skill Alignment**: Direct matching of technical and soft skills
+2. **Experience Relevance**: Career progression and role compatibility
+3. **Industry Fit**: Sector-specific experience and knowledge
+4. **Compensation Matching**: Salary expectations vs. job offerings
+5. **Cultural Fit**: Company values and work environment preferences
+
+### Curated Results Philosophy
+
+Instead of overwhelming users with hundreds of listings, the system delivers exactly 5 curated job recommendations. This approach prioritizes quality over quantity, ensuring each recommendation meets high relevance standards and saves users time in their job search process.
+
+```mermaid
+flowchart TD
+    A[Resume Analysis Complete] --> B[Extract Skills & Experience]
+    B --> C[Search 18+ Job Platforms]
+    C --> D[Apply 25+ Filtering Criteria]
+    D --> E[AI Compatibility Scoring]
+    E --> F[Rank All Results]
+    F --> G[Select Top 5 Matches]
+    G --> H[Present Curated Jobs]
+    
+    subgraph "Job Platforms"
+        I[LinkedIn]
+        J[Glassdoor]
+        K[Indeed]
+        L[15+ Other Sites]
+    end
+    
+    C --> I
+    C --> J
+    C --> K
+    C --> L
+```
+
+**Diagram sources**
+- [MultiProviderJobSearchService.ts](../../src/services/MultiProviderJobSearchService.ts)
+- [JobSearchFilters.tsx](../../src/components/jobs/JobSearchFilters.tsx)
+
+**Section sources**
+- [MultiProviderJobSearchService.ts](../../src/services/MultiProviderJobSearchService.ts)
+- [JobSearchFilters.tsx](../../src/components/jobs/JobSearchFilters.tsx)
 
 ## Results Presentation and Visualization
 

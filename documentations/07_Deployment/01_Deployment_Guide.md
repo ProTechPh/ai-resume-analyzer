@@ -134,7 +134,7 @@ Environment variables are crucial for API integrations and must be properly conf
 ### Required Environment Variable
 | Variable | Description |
 |--------|-------------|
-| `VITE_FXN_API_KEY` | Function Network API key for AI resume analysis |
+| `VITE_FXN_API_KEY` | Openrouter API key for AI resume analysis |
 
 **Important Notes:**
 - Variables must be prefixed with `VITE_` to be exposed to the client (Vite convention)

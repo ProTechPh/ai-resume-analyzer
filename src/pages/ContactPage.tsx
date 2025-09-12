@@ -172,10 +172,8 @@ const ContactPage: React.FC = () => {
   const categories = [
     { value: 'general', label: 'General Inquiry' },
     { value: 'technical', label: 'Technical Support' },
-    { value: 'ai-features', label: 'AI Features & Services' },
-    { value: 'audio-video', label: 'Audio/Video Processing' },
-    { value: 'job-matching', label: 'Job Matching & Embeddings' },
-    { value: 'visual-generation', label: 'Visual & Template Generation' },
+    { value: 'ai-features', label: 'AI Features & Analysis' },
+    { value: 'job-search', label: 'Job Search & Matching' },
     { value: 'account', label: 'Account Support' },
     { value: 'feature', label: 'Feature Request' },
     { value: 'bug', label: 'Bug Report' },
@@ -246,16 +244,15 @@ const ContactPage: React.FC = () => {
     },
     {
       question: 'Do you offer support for AI features?',
-      answer: 'Yes! We provide full support for our AI analysis service including advanced processing, ATS compatibility checks, and analysis insights. Contact us with any questions about these features.'
+      answer: 'Yes! We provide full support for our AI analysis service including resume analysis, ATS compatibility checks, and skills assessment. Contact us with any questions about these features.'
     },
-
+    {
+      question: 'Can you help with job search features?',
+      answer: 'Absolutely! We offer support for our multi-platform job search that covers 18+ job sites, filtering options, and job matching algorithms. Contact us if you need help using these features.'
+    },
     {
       question: 'Do you offer phone support?',
-      answer: 'Currently, we only offer email and live chat support. All users receive the same level of support as our service is completely free.'
-    },
-    {
-      question: 'Can I schedule a demo of the AI features?',
-      answer: 'Yes! Enterprise customers can schedule personalized demos of our AI capabilities. Contact us with your requirements and we\'ll set up a call.'
+      answer: 'Currently, we primarily offer email support. For urgent issues, you can also call or text us at +63970 643 6276 during business hours.'
     }
   ];
 
@@ -269,7 +266,7 @@ const ContactPage: React.FC = () => {
             <span className="text-primary-600">Touch</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Hi! I'm Jericko Garcia, the developer behind this AI Resume Analyzer. 
+            Hi! I'm Jericko Garcia, the developer behind this AI Resume Analyzer and job search platform. 
             Feel free to reach out if you have questions, feedback, or just want to connect!
           </p>
         </div>

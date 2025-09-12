@@ -6,15 +6,16 @@
 1. [Project Overview](#project-overview)
 2. [System Architecture](#system-architecture)
 3. [Core Components](#core-components)
-4. [Data Flow and Processing Pipeline](#data-flow-and-processing-pipeline)
-5. [State Management](#state-management)
-6. [File Processing System](#file-processing-system)
-7. [AI Integration](#ai-integration)
-8. [User Journey](#user-journey)
+4. [Job Search Integration](#job-search-integration)
+5. [Data Flow and Processing Pipeline](#data-flow-and-processing-pipeline)
+6. [State Management](#state-management)
+7. [File Processing System](#file-processing-system)
+8. [AI Integration](#ai-integration)
+9. [User Journey](#user-journey)
 
 ## System Architecture
 
-The ai-resume-analyzer is a React-based single-page application (SPA) built with TypeScript, Vite, and Tailwind CSS. The architecture follows a component-based design pattern with clear separation of concerns between UI components, business logic, services, and utilities.
+The ai-resume-analyzer is a React-based single-page application (SPA) built with TypeScript, Vite, and Tailwind CSS. The architecture follows a component-based design pattern with clear separation of concerns between UI components, business logic, services, and utilities. The application combines AI-powered resume analysis with intelligent job search capabilities across multiple premium platforms.
 
 
 ```mermaid
@@ -38,7 +39,7 @@ M --> Q[Results]
 M --> R[Common]
 end
 subgraph "Service Layer"
-S[AIResumeAnalyzer] --> T[OpenAI API]
+S[AIResumeAnalyzer] --> T[Openrouter API]
 U[FileProcessor] --> V[PDFProcessor]
 U --> W[DOCX Processor]
 U --> X[TXT Processor]
@@ -81,6 +82,7 @@ Each page represents a step in the user journey:
 - **UploadPage**: Resume file upload interface
 - **AnalysisPage**: Real-time analysis progress display
 - **ResultsPage**: Comprehensive feedback presentation
+- **JobSearchPage**: Multi-platform job search interface
 - **DetailedReportPage**: In-depth analysis details
 - **Legal and Support Pages**: PrivacyPolicy, TermsOfService, HelpCenter, etc.
 
@@ -137,6 +139,51 @@ Layout --> Footer
 - [App.tsx](../../src/App.tsx#L1-L157)
 - [README.md](../../README.md#L1-L652)
 
+## Job Search Integration
+
+The application features a comprehensive job search system that searches across multiple premium platforms simultaneously, providing users with curated opportunities that match their skills and experience.
+
+### Multi-Platform Search
+- **18+ Premium Sources**: LinkedIn, Glassdoor, Indeed, and 15+ other professional job platforms
+- **Real-time Search**: Simultaneous searching across all platforms for comprehensive coverage
+- **Unified Results**: Aggregated and deduplicated results from all sources
+- **Quality Curation**: Focus on delivering top 5 most relevant opportunities
+
+### Advanced Filtering System
+- **25+ Filter Criteria**: Job type, experience level, salary range, location, company size
+- **Technology Stack Matching**: Filter by specific programming languages and frameworks
+- **Geographic Preferences**: Location-based filtering with distance options
+- **Company Preferences**: Filter by company size, industry, and type
+
+### Intelligent Job Matching
+- **Skills-Based Algorithm**: Match jobs based on exact skills extracted from resume
+- **Experience Level Compatibility**: Ensure job requirements align with user experience
+- **Salary Range Optimization**: Match compensation expectations with market rates
+- **Career Progression Analysis**: Identify opportunities for professional growth
+
+```mermaid
+flowchart TD
+    A[User Skills from Resume] --> B[Job Search Service]
+    B --> C[Multi-Platform Search]
+    C --> D[LinkedIn API]
+    C --> E[Glassdoor API]
+    C --> F[Indeed API]
+    C --> G[15+ Other Sources]
+    D --> H[Aggregate Results]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[Apply Filters]
+    I --> J[Score Relevance]
+    J --> K[Curate Top 5]
+    K --> L[Present to User]
+```
+
+**Section sources**
+- [MultiProviderJobSearchService.ts](../../src/services/MultiProviderJobSearchService.ts)
+- [JobSearchPage.tsx](../../src/pages/JobSearchPage.tsx)
+- [JobRecommendations.tsx](../../src/components/jobs/JobRecommendations.tsx)
+
 ## Data Flow and Processing Pipeline
 
 The application follows a structured pipeline for processing resumes from upload to analysis results.
@@ -161,7 +208,7 @@ L --> M[Store in AnalysisContext]
 M --> N[User Reviews Extracted Text]
 N --> O[User Initiates Analysis]
 O --> P[Call AIResumeAnalyzer]
-P --> Q[Send to Function Network API]
+P --> Q[Send to Openrouter API]
 Q --> R[Receive JSON Analysis]
 R --> S[Format Results]
 S --> T[Update AnalysisContext]
@@ -301,13 +348,13 @@ PDFProcessor --> ResumeMetadata : returns
 
 ## AI Integration
 
-The AI integration is handled by the AIResumeAnalyzer service which communicates with the Function Network API.
+The AI integration is handled by the AIResumeAnalyzer service which communicates with the Openrouter API.
 
 ### Analysis Process
 The AIResumeAnalyzer performs the following steps:
 1. Constructs a system prompt defining the analysis requirements
 2. Creates a user prompt with the resume text and analysis options
-3. Sends the prompts to the Function Network API using the Llama 3.3 70B model
+3. Sends the prompts to the Openrouter API using advanced language models
 4. Parses the JSON response from the AI
 5. Formats the results into a standardized structure
 
@@ -323,7 +370,7 @@ sequenceDiagram
 participant C as Component
 participant CTX as AnalysisContext
 participant AI as AIResumeAnalyzer
-participant API as Function Network API
+participant API as Openrouter API
 C->>CTX : startAnalysis(options)
 CTX->>AI : analyzeResume(extractedText, options)
 AI->>AI : buildSystemPrompt(options)

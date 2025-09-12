@@ -256,7 +256,7 @@ The application uses environment variables to configure key settings, particular
 
 
 ```env
-# Required: Function Network API key for AI analysis
+# Required: Openrouter API key for AI analysis
 VITE_FXN_API_KEY=your_function_network_api_key_here
 
 # Optional: Backend API base URL
@@ -292,7 +292,7 @@ VITE_ENABLE_ANALYTICS=true
 
 | Variable | Required | Description | Default Value |
 |----------|----------|-------------|---------------|
-| `VITE_FXN_API_KEY` | Yes | Function Network API key for AI analysis services | - |
+| `VITE_FXN_API_KEY` | Yes | Openrouter API key for AI analysis services | - |
 | `VITE_API_BASE_URL` | No | Base URL for backend API endpoints | - |
 | `VITE_DEBUG_MODE` | No | Enables debug logging and development features | `false` |
 | `VITE_MAX_FILE_SIZE` | No | Maximum allowed file size in bytes | `10485760` (10MB) |
@@ -406,7 +406,7 @@ if (!allowedTypes.includes(file.type)) {
 
 **Solution:**
 1. Check internet connection stability
-2. Verify the Function Network API key is valid and has sufficient quota
+2. Verify the Openrouter API key is valid and has sufficient quota
 3. Reduce resume complexity (length, formatting) and retry
 4. Restart the analysis process
 5. Contact support if the issue persists
@@ -483,7 +483,7 @@ A: No. The ai-resume-analyzer processes resumes entirely on your device (client-
 A: All data is stored only in your browser's local storage during your session. You can clear this data at any time by clearing your browser cache or using the reset function in the application.
 
 **Q: Is my API key secure?**
-A: Your Function Network API key is stored only in your browser's environment variables and is never transmitted to any third party except Function Network for AI processing. It is not stored on any external servers.
+A: Your Openrouter API key is stored only in your browser's environment variables and is never transmitted to any third party except Function Network for AI processing. It is not stored on any external servers.
 
 ### Feature Availability
 
@@ -511,7 +511,7 @@ A: The AI analysis involves multiple steps including text extraction, content ev
 A: First, check your internet connection and API key. Then, try simplifying your resume (reducing length, removing complex formatting) and retry. If problems persist, contact support with details of the issue.
 
 **Q: Does the tool work offline?**
-A: No, the AI analysis requires connection to the Function Network API. However, file upload and text extraction can work offline, with analysis completing when connection is restored.
+A: No, the AI analysis requires connection to the Openrouter API. However, file upload and text extraction can work offline, with analysis completing when connection is restored.
 
 ## Accessibility Compliance and Browser Support
 

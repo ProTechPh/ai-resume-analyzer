@@ -9,10 +9,10 @@
 
 ## AIResumeAnalyzer Service
 
-The `AIResumeAnalyzer` service is responsible for sending resume text to OpenAI's API for analysis, processing the response, and formatting results. It handles system and user prompt construction, response parsing, and fallback mechanisms.
+The `AIResumeAnalyzer` service is responsible for sending resume text to the Function Network API for analysis, processing the response, and formatting results. It handles system and user prompt construction, response parsing, and fallback mechanisms.
 
 ### analyzeResume Method
-Initiates the resume analysis process by sending the extracted text and analysis options to the OpenAI API.
+Initiates the resume analysis process by sending the extracted text and analysis options to the Function Network API.
 
 **Method Signature**
 

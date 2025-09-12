@@ -77,7 +77,7 @@ sequenceDiagram
 participant Component as "React Component"
 participant Lazy as "LazyAIResumeAnalyzer"
 participant AI as "AIResumeAnalyzer"
-participant API as "Function Network API"
+participant API as "Openrouter API"
 Component->>Lazy : analyzeResume()
 Lazy->>Lazy : getAnalyzer()
 alt First call
@@ -155,7 +155,7 @@ constructor() {
 ```
 
 
-The service uses the Function Network API as the base URL and falls back to a demo key if no environment variable is set. The `dangerouslyAllowBrowser` flag enables client-side execution for demonstration purposes.
+The service uses the Openrouter API as the base URL and falls back to a demo key if no environment variable is set. The `dangerouslyAllowBrowser` flag enables client-side execution for demonstration purposes.
 
 **Section sources**
 - [AIResumeAnalyzer.ts](../../src/services/AIResumeAnalyzer.ts#L8-L15)

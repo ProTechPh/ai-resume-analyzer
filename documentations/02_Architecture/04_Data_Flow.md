@@ -15,7 +15,7 @@
 10. [Conclusion](#conclusion)
 
 ## Introduction
-This document provides a comprehensive overview of the end-to-end data flow in the **ai-resume-analyzer** application. It details the journey of a user-uploaded resume from file upload through text extraction, AI analysis, and final result presentation. The system intelligently processes various file formats (PDF, DOCX, TXT), applies OCR fallback for scanned documents, and leverages OpenAI for structured resume analysis. The documentation emphasizes clarity, accessibility, and traceability, enabling both technical and non-technical users to understand the system's inner workings.
+This document provides a comprehensive overview of the end-to-end data flow in the **ai-resume-analyzer** application. It details the journey of a user-uploaded resume from file upload through text extraction, AI analysis, job search, and final result presentation. The system intelligently processes various file formats (PDF, DOCX, TXT), applies OCR fallback for scanned documents, leverages Function Network API for structured resume analysis, and searches across 18+ job platforms with advanced filtering. The documentation emphasizes clarity, accessibility, and traceability, enabling both technical and non-technical users to understand the system's inner workings.
 
 ## Project Structure
 The application follows a modular, feature-based architecture with clear separation of concerns. Key directories include:
@@ -82,7 +82,7 @@ Handles text extraction from PDFs using the `unpdf` library. It provides fallbac
 Implements OCR fallback for image-based PDFs using Tesseract.js and PDF.js for image conversion.
 
 ### AIResumeAnalyzer.ts
-Communicates with OpenAI API to analyze extracted resume text using structured prompts.
+Communicates with Function Network API to analyze extracted resume text using structured prompts.
 
 ### AnalysisContext.tsx
 Manages global application state for analysis results and progress.
@@ -246,8 +246,8 @@ OCRService-->>FileProcessor : OCR extracted text
 end
 FileProcessor->>AIResumeAnalyzer : analyzeResume()
 AIResumeAnalyzer-->>AIResumeAnalyzer : Construct prompt
-AIResumeAnalyzer->>OpenAI : API request
-OpenAI-->>AIResumeAnalyzer : JSON response
+AIResumeAnalyzer->>FunctionNetwork : API request
+FunctionNetwork-->>AIResumeAnalyzer : JSON response
 AIResumeAnalyzer->>AnalysisContext : updateAnalysisResults()
 AnalysisContext->>ResultsPage : Results available
 ResultsPage-->>User : Display analysis
@@ -325,7 +325,7 @@ K --> L[Success]
 - **Client-Side Processing**: Sensitive data never leaves user's browser
 - **No File Storage**: Files processed in memory and discarded
 - **Input Sanitization**: Text cleaning removes non-printable characters
-- **API Security**: OpenAI API key managed securely on server side
+- **API Security**: Function Network API key managed securely with environment variables
 
 **Section sources**
 - [FileProcessor.ts](../../src/utils/FileProcessor.ts#L1-L274)

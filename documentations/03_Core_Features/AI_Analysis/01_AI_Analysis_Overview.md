@@ -15,7 +15,7 @@
 10. [Performance Optimization](#performance-optimization)
 
 ## Introduction
-The AI-powered resume analysis feature leverages artificial intelligence to evaluate resumes across multiple dimensions including content quality, formatting, ATS compatibility, and skills assessment. This document provides a comprehensive technical overview of how the AIResumeAnalyzer service interacts with the OpenAI API, processes responses, manages analysis state, and optimizes performance through lazy loading and error resilience strategies.
+The AI-powered resume analysis feature leverages advanced artificial intelligence to evaluate resumes across multiple dimensions including content quality, formatting, ATS compatibility, and skills assessment. This document provides a comprehensive technical overview of how the AIResumeAnalyzer service interacts with the Function Network API, processes responses, manages analysis state, and optimizes performance through lazy loading and error resilience strategies.
 
 ## Project Structure
 The project follows a feature-based organization with clear separation between components, services, context, and utilities. The AI analysis functionality is primarily distributed across the services and context directories, with supporting components in the analysis and results folders.
@@ -96,7 +96,7 @@ H --> I[UI components display results]
 ## Detailed Component Analysis
 
 ### AIResumeAnalyzer Service
-The AIResumeAnalyzer service is responsible for communicating with the OpenAI API to analyze resume content. It constructs prompts based on user options and processes the AI response into a structured format.
+The AIResumeAnalyzer service is responsible for communicating with the Function Network API to analyze resume content. It constructs prompts based on user options and processes the AI response into a structured format.
 
 
 ```mermaid
@@ -110,7 +110,7 @@ class AIResumeAnalyzer {
 -formatAnalysisResults(data : any, sessionId : string) : AnalysisResults
 -getMockAnalysisResults(sessionId : string) : AnalysisResults
 }
-class OpenAI {
+class FunctionNetworkAPI {
 +chat : Chat
 }
 class Chat {
@@ -119,7 +119,7 @@ class Chat {
 class Completions {
 +create(request : CompletionRequest) : Promise~CompletionResponse~
 }
-AIResumeAnalyzer --> OpenAI : "uses"
+AIResumeAnalyzer --> FunctionNetworkAPI : "uses"
 ```
 
 
@@ -187,7 +187,7 @@ User->>UI : Confirms analysis
 UI->>Context : startAnalysis(options)
 Context->>Context : Set state to 'analyzing'
 Context->>Analyzer : analyzeResume(text, options)
-Analyzer->>API : Send prompt to OpenAI
+Analyzer->>API : Send prompt to Function Network
 API-->>Analyzer : Return AI response
 Analyzer->>Analyzer : Parse response
 Analyzer->>Analyzer : Format results
@@ -207,7 +207,7 @@ UI->>User : Display analysis results
 - [AIResumeAnalyzer.ts](../../src/services/AIResumeAnalyzer.ts#L0-L326)
 
 ## Prompt Engineering and Response Parsing
-The AIResumeAnalyzer employs sophisticated prompt engineering strategies to ensure consistent and structured responses from the AI model. It also implements robust response parsing to handle various response formats.
+The AIResumeAnalyzer employs sophisticated prompt engineering strategies to ensure consistent and structured responses from the AI model using Function Network's advanced language models. It also implements robust response parsing to handle various response formats.
 
 ### Prompt Structure
 The system uses a two-part prompt structure consisting of a system prompt that defines the AI's role and requirements, and a user prompt that provides the resume content and specific analysis instructions.
@@ -223,7 +223,7 @@ E --> F[Build User Prompt]
 F --> G[Include resume text]
 G --> H[Include job description if available]
 H --> I[Add analysis focus areas]
-I --> J[Send to OpenAI API]
+I --> J[Send to Function Network API]
 ```
 
 
@@ -320,12 +320,12 @@ M --> O[Update state to error]
 The system implements comprehensive error handling to ensure reliability and provide a smooth user experience even when external services fail.
 
 ### Error Handling Strategy
-The AIResumeAnalyzer includes try-catch blocks around API calls and implements a fallback mechanism using mock data when the API is unavailable.
+The AIResumeAnalyzer includes try-catch blocks around API calls and implements a fallback mechanism using mock data when the Function Network API is unavailable.
 
 
 ```mermaid
 flowchart TD
-A[Call OpenAI API] --> B{Success?}
+A[Call Function Network API] --> B{Success?}
 B --> |Yes| C[Parse response]
 B --> |No| D[Log error]
 D --> E[Return mock results]

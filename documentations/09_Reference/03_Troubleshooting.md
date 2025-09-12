@@ -135,7 +135,7 @@ Analysis timeouts occur when the AI processing exceeds the configured timeout li
 **Causes:**
 - Large resume files with extensive content
 - Network latency or connectivity issues
-- High server load on the Function Network API
+- High server load on the Openrouter API
 - Complex resume formatting requiring extensive processing
 
 **Mitigation Strategies:**
@@ -150,7 +150,7 @@ sequenceDiagram
 participant UI as ResultsPage
 participant Context as AnalysisContext
 participant Service as AIResumeAnalyzer
-participant API as Function Network API
+participant API as Openrouter API
 UI->>Context : startAnalysis()
 Context->>Service : analyzeResume(extractedText)
 Service->>Service : Set timeout (120s)
@@ -177,7 +177,7 @@ end
 
 ### API Rate Limiting
 
-The Function Network API enforces rate limits to ensure fair usage across users.
+The Openrouter API enforces rate limits to ensure fair usage across users.
 
 **Symptoms:**
 - "Rate limit exceeded" error messages
@@ -196,7 +196,7 @@ The Function Network API enforces rate limits to ensure fair usage across users.
 
 ### Authentication Errors
 
-Authentication issues occur when the Function Network API key is missing, invalid, or improperly configured.
+Authentication issues occur when the Openrouter API key is missing, invalid, or improperly configured.
 
 **Common Error Messages:**
 - "Missing API key"
@@ -212,7 +212,7 @@ Authentication issues occur when the Function Network API key is missing, invali
 **Configuration Example:**
 
 ```env
-# Required: Function Network API key for AI analysis
+# Required: Openrouter API key for AI analysis
 VITE_FXN_API_KEY=your_function_network_api_key_here
 
 # Optional: API timeout configuration

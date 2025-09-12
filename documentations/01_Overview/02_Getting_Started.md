@@ -76,7 +76,7 @@ The installation process will download all dependencies listed in the `package.j
 
 ### Setting Up Environment Variables
 
-The ai-resume-analyzer application requires environment variables to function properly, particularly for API access. Follow these steps to configure your environment:
+The ai-resume-analyzer application requires environment variables to function properly, particularly for AI analysis and job search API access. Follow these steps to configure your environment:
 
 1. **Create the environment file** by copying the example:
    
@@ -92,15 +92,13 @@ The ai-resume-analyzer application requires environment variables to function pr
 # Function Network AI API Configuration
 VITE_FXN_API_KEY=your_function_network_api_key_here
 
-# OpenAI Configuration (optional)
-VITE_OPENAI_API_KEY=your_openai_api_key
-
 # Application Configuration
 VITE_APP_ENV=development
 VITE_API_BASE_URL=http://localhost:3000
 
 # Feature Flags
 VITE_ENABLE_AI_ANALYSIS=true
+VITE_ENABLE_JOB_SEARCH=true
 VITE_ENABLE_EXPORT=true
 VITE_ENABLE_SHARING=false
 
@@ -115,8 +113,8 @@ The following environment variables are essential for the application to functio
 
 | Variable | Description | Required |
 |---------|-------------|---------|
-| `VITE_FXN_API_KEY` | Function Network API key for AI analysis | ✅ |
-| `VITE_OPENAI_API_KEY` | OpenAI API key for additional AI capabilities | ❌ |
+| `VITE_FXN_API_KEY` | Openrouter API key for AI analysis | ✅ |
+| `VITE_ENABLE_JOB_SEARCH` | Enable multi-platform job search functionality | ❌ |
 
 **Note**: The prefix `VITE_` is crucial as Vite only exposes variables with this prefix to the client-side code.
 

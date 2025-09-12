@@ -14,7 +14,7 @@
 
 The ai-resume-analyzer implements lazy loading through dynamic imports to reduce initial bundle size and improve performance. This pattern is particularly important for heavy modules like AI analysis and file processing that are not needed immediately upon application startup.
 
-The `LazyAIResumeAnalyzer` class uses React's dynamic import syntax to load the AI analysis module only when needed. This approach ensures that the OpenAI SDK and related dependencies are not included in the initial bundle, significantly reducing load time.
+The `LazyAIResumeAnalyzer` class uses React's dynamic import syntax to load the AI analysis module only when needed. This approach ensures that the Function Network SDK and related dependencies are not included in the initial bundle, significantly reducing load time.
 
 
 ```mermaid
@@ -31,7 +31,7 @@ class LazyFileProcessor {
 -getFileProcessor() : Promise~any~
 }
 class AIResumeAnalyzer {
--client : OpenAI
+-client : FunctionNetworkAPI
 +analyzeResume(resumeText : string, options : AnalysisOptions) : Promise~AnalysisResults~
 -buildSystemPrompt(options : AnalysisOptions) : string
 -buildUserPrompt(resumeText : string, options : AnalysisOptions) : string
@@ -93,13 +93,13 @@ This implementation demonstrates how the lazy loading pattern defers the loading
 
 The service abstraction pattern is used to encapsulate external API and file processing logic behind clean, consistent interfaces. This pattern provides several benefits including easier testing, improved maintainability, and the ability to swap implementations without affecting dependent code.
 
-The `AIResumeAnalyzer` service abstracts the complexity of interacting with the OpenAI API, handling authentication, request formatting, response parsing, and error recovery. Similarly, the `FileProcessor` class abstracts the details of processing different file formats (PDF, DOCX, TXT) behind a unified interface.
+The `AIResumeAnalyzer` service abstracts the complexity of interacting with the Function Network API, handling authentication, request formatting, response parsing, and error recovery. Similarly, the `FileProcessor` class abstracts the details of processing different file formats (PDF, DOCX, TXT) behind a unified interface.
 
 
 ```mermaid
 classDiagram
 class AIResumeAnalyzer {
--client : OpenAI
+-client : FunctionNetworkAPI
 +analyzeResume(resumeText : string, options : AnalysisOptions) : Promise~AnalysisResults~
 -buildSystemPrompt(options : AnalysisOptions) : string
 -buildUserPrompt(resumeText : string, options : AnalysisOptions) : string
@@ -116,7 +116,7 @@ class FileProcessor {
 -generateMetadata(file : File) : ResumeMetadata
 }
 class APIClient {
--client : OpenAI
+-client : FunctionNetworkAPI
 +request(endpoint : string, data : any) : Promise~any~
 +getHeaders() : Record~string, string~
 }
@@ -145,7 +145,7 @@ FileProcessor --> OCRService : "uses for scanned PDFs"
 ```typescript
 // src/services/AIResumeAnalyzer.ts
 class AIResumeAnalyzer {
-  private client: OpenAI;
+  private client: FunctionNetworkAPI;
 
   constructor() {
     this.client = new OpenAI({

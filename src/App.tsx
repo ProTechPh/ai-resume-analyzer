@@ -16,6 +16,7 @@ const UploadPage = lazy(() => import('./pages/UploadPage'));
 const ResultsPage = lazy(() => import('./pages/ResultsPage'));
 const DetailedReportPage = lazy(() => import('./pages/DetailedReportPage'));
 const SampleAnalysisPage = lazy(() => import('./pages/SampleAnalysisPage'));
+const JobSearchPage = lazy(() => import('./pages/JobSearchPage'));
 
 // Product pages
 const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
@@ -77,6 +78,11 @@ function App() {
                 <Route path="sample-analysis" element={
                   <Suspense fallback={<LoadingSpinner />}>
                     <SampleAnalysisPage />
+                  </Suspense>
+                } />
+                <Route path="job-search" element={
+                  <Suspense fallback={<LoadingSpinner />}>
+                    <JobSearchPage />
                   </Suspense>
                 } />
                 

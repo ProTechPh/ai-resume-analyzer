@@ -126,9 +126,9 @@ Files larger than 10MB may cause upload issues, and users are advised to compres
 
 The AI Resume Analyzer is designed as a client-side application with specific technical characteristics that affect integration and customization possibilities.
 
-**Self-hosting:** The application can be self-hosted by cloning the repository, installing dependencies, and configuring the Function Network API key. The README provides detailed installation instructions for various package managers (npm, yarn, pnpm).
+**Self-hosting:** The application can be self-hosted by cloning the repository, installing dependencies, and configuring the Openrouter API key. The README provides detailed installation instructions for various package managers (npm, yarn, pnpm).
 
-**API Integration:** While the application itself consumes the Function Network API for AI analysis, it does not expose a public API for external integration. The service layer is designed for internal use within the application.
+**API Integration:** While the application itself consumes the Openrouter API for AI analysis, it does not expose a public API for external integration. The service layer is designed for internal use within the application.
 
 **Customization Options:**
 - Environment variables for configuration (API keys, file size limits, etc.)

@@ -15,7 +15,7 @@
 10. [Performance Optimization](#performance-optimization)
 
 ## Introduction
-The ai-resume-analyzer application implements a modular service layer to handle resume analysis, document processing, and API communication. This documentation details the core services responsible for orchestrating AI-powered resume evaluation, including prompt engineering, response parsing, OCR processing, and centralized API request management. The architecture emphasizes lazy loading for performance, robust error handling, and secure API key management.
+The ai-resume-analyzer application implements a modular service layer to handle resume analysis, document processing, job search integration, and API communication. This documentation details the core services responsible for orchestrating AI-powered resume evaluation, multi-platform job search, prompt engineering, response parsing, OCR processing, and centralized API request management. The architecture emphasizes lazy loading for performance, robust error handling, and secure API key management.
 
 **Section sources**
 - [AIResumeAnalyzer.ts](../../src/services/AIResumeAnalyzer.ts#L1-L327)
@@ -24,13 +24,14 @@ The ai-resume-analyzer application implements a modular service layer to handle 
 - [APIClient.ts](../../src/services/APIClient.ts#L1-L185)
 
 ## Core Services Overview
-The service layer consists of four primary components:
-- **AIResumeAnalyzer**: Orchestrates OpenAI API calls for resume analysis
+The service layer consists of primary components:
+- **AIResumeAnalyzer**: Orchestrates Function Network API calls for resume analysis
 - **LazyAIResumeAnalyzer**: Implements code-splitting for reduced bundle size
+- **MultiProviderJobSearchService**: Handles job search across 18+ platforms with advanced filtering
 - **OCRService**: Handles scanned PDFs using tesseract.js and PDF.js
 - **APIClient**: Centralizes API request management with retry logic
 
-These services work together to extract text from resumes, analyze content using AI, and deliver structured results to the frontend.
+These services work together to extract text from resumes, analyze content using AI, search for relevant job opportunities, and deliver structured results to the frontend.
 
 
 ```mermaid
@@ -54,10 +55,10 @@ F --> I[React Query]
 
 ## AIResumeAnalyzer Service
 
-The AIResumeAnalyzer service is responsible for orchestrating OpenAI API calls to analyze resume content. It handles prompt engineering, response parsing, and fallback mechanisms.
+The AIResumeAnalyzer service is responsible for orchestrating Function Network API calls to analyze resume content. It handles prompt engineering, response parsing, and fallback mechanisms.
 
 ### Architecture and Implementation
-The service uses the OpenAI SDK to communicate with the Llama 3.3 70B model hosted on Function Network. It constructs system and user prompts based on analysis options and parses JSON responses with fallback mechanisms.
+The service uses the Function Network API to communicate with advanced language models. It constructs system and user prompts based on analysis options and parses JSON responses with fallback mechanisms.
 
 
 ```mermaid
@@ -71,10 +72,10 @@ class AIResumeAnalyzer {
 -formatAnalysisResults(data : any, sessionId : string) : AnalysisResults
 -getMockAnalysisResults(sessionId : string) : AnalysisResults
 }
-class OpenAI {
+class FunctionNetworkAPI {
 +chat : Chat
 }
-AIResumeAnalyzer --> OpenAI : "uses"
+AIResumeAnalyzer --> FunctionNetworkAPI : "uses"
 ```
 
 
@@ -181,8 +182,8 @@ LazyWrapper-->>Client : AnalysisResults
 ### Bundle Size Optimization
 The lazy loading strategy significantly reduces initial bundle size:
 
-- **Without lazy loading**: OpenAI SDK (~1.2MB) included in main bundle
-- **With lazy loading**: OpenAI SDK loaded only when analysis is requested
+- **Without lazy loading**: Function Network SDK included in main bundle
+- **With lazy loading**: Function Network SDK loaded only when analysis is requested
 - **Initial load reduction**: ~60-70% decrease in main bundle size
 
 The wrapper maintains a singleton instance of the analyzer to avoid repeated imports during the same session.

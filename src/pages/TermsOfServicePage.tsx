@@ -11,16 +11,18 @@ These Terms of Service ("Terms") constitute a legal agreement between you ("User
     },
     {
       title: 'Description of Service',
-      content: `AI Resume Analyzer provides an artificial intelligence-powered resume analysis service that:
+      content: `AI Resume Analyzer provides an artificial intelligence-powered resume analysis and job search service that:
 
 • Analyzes resume content using advanced AI models
+• Searches across 18+ job platforms simultaneously
+• Provides curated job recommendations based on your skills
 • Checks Applicant Tracking System (ATS) compatibility
-• Provides personalized recommendations for improvement
-• Offers industry-specific insights and suggestions
+• Offers personalized recommendations for improvement
+• Filters opportunities using 25+ criteria
 • Generates detailed reports and analytics in real-time
-• Supports multiple content formats (text, audio, video)
+• Supports multiple resume formats (PDF, DOCX, TXT)
 • Requires no account creation or personal information
-• Immediately deletes uploaded content after analysis across all AI services
+• Immediately deletes uploaded content after analysis
 
 The Service is provided on an "as is" and "as available" basis. We reserve the right to modify, suspend, or discontinue the Service at any time without prior notice.`
     },
@@ -44,8 +46,6 @@ User Responsibilities:
       content: `You agree not to use the Service to:
 
 • Upload content that is illegal, harmful, threatening, abusive, or offensive
-• Submit audio/video content that violates privacy rights or contains unauthorized recordings
-• Use AI-generated visual content for impersonation or fraudulent purposes
 • Impersonate any person or entity or misrepresent your affiliation
 • Interfere with or disrupt the Service or servers connected to the Service
 • Attempt to extract or reverse engineer AI model capabilities
@@ -53,7 +53,8 @@ User Responsibilities:
 • Reverse engineer, decompile, or disassemble any portion of the Service
 • Upload malicious code, viruses, or other harmful computer code
 • Violate any applicable local, state, national, or international law or regulation
-• Abuse AI services for purposes outside of legitimate resume improvement`
+• Abuse AI services for purposes outside of legitimate resume improvement
+• Misuse job search features or attempt to overwhelm job platforms`
     },
     {
       title: 'Content and Intellectual Property',
@@ -61,7 +62,7 @@ User Responsibilities:
 • You retain ownership of resumes and content you upload ("User Content")
 • You grant us a limited license to process your User Content through our AI services
 • Your content is processed by AI models and immediately deleted - no permanent storage
-• This includes text analysis, audio/video transcription, and visual generation services
+• This includes text analysis and job matching services
 • You represent that you have the right to upload and analyze your User Content
 • We automatically delete User Content that violates these Terms
 
@@ -69,17 +70,16 @@ Our Content:
 • The Service, including all AI models, analysis algorithms, and materials, is owned by us
 • Our content is protected by copyright, trademark, and other intellectual property laws
 • You may not copy, modify, distribute, or create derivative works from our content
-• Analysis results and AI-generated content provided to you are for your personal use only
-• Generated visual content is provided for resume enhancement purposes only`
+• Analysis results and job recommendations provided to you are for your personal use only`
     },
     {
       title: 'Privacy and Data Protection',
       content: `Data Collection and Use:
 • We collect minimal information as described in our Privacy Policy
-• Uploaded resumes, audio, and video files are processed immediately and then deleted
-• All AI processing (text analysis, embeddings, image generation, transcription) occurs in real-time
-• No account information or personal data storage across any AI service
-• We use your data solely to provide real-time analysis and recommendations
+• Uploaded resumes are processed immediately and then deleted
+• All AI processing (text analysis, job matching) occurs in real-time
+• No account information or personal data storage
+• We use your data solely to provide real-time analysis and job recommendations
 • We do not sell or share your content with any third parties
 • AI models process your content temporarily without learning from or retaining it
 
@@ -111,10 +111,9 @@ Service Access:
       content: `Service Disclaimers:
 • The Service is provided "as is" without warranties of any kind
 • We do not guarantee the accuracy, completeness, or usefulness of our AI analysis
-• Resume analysis results, job matching, and AI-generated content are suggestions only
+• Resume analysis results and job recommendations are suggestions only
 • Results should not be considered professional career or legal advice
-• AI-generated visual content is for enhancement purposes and may require review
-• Audio/video transcription accuracy may vary based on recording quality
+• Job search results depend on third-party job platforms and their availability
 • We are not responsible for employment outcomes based on our recommendations
 
 Limitation of Liability:
@@ -184,8 +183,7 @@ Dispute Resolution:
             <span className="text-primary-600">Service</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            These terms govern your use of our comprehensive AI-powered resume analysis service including 
-            advanced text analysis, job matching, visual generation, and audio/video processing. 
+            These terms govern your use of our comprehensive AI-powered resume analysis and job search service. 
             Please read them carefully before using our platform.
           </p>
         </div>

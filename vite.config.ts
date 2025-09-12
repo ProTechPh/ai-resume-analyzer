@@ -30,6 +30,25 @@ export default defineConfig({
       'Cross-Origin-Embedder-Policy': 'credentialless',
       'Cross-Origin-Opener-Policy': 'same-origin',
     },
+    // Proxy configuration for TheirStack API only
+    proxy: {
+      '/api/theirstack': {
+        target: 'https://api.theirstack.com/v1',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/theirstack/, ''),
+        configure: (proxy, _options) => {
+          proxy.on('error', (err, _req, _res) => {
+            console.log('TheirStack proxy error', err);
+          });
+          proxy.on('proxyReq', (_proxyReq, req, _res) => {
+            console.log('Sending Request to TheirStack:', req.method, req.url);
+          });
+          proxy.on('proxyRes', (proxyRes, req, _res) => {
+            console.log('Received Response from TheirStack:', proxyRes.statusCode, req.url);
+          });
+        },
+      },
+    },
   },
   build: {
     rollupOptions: {

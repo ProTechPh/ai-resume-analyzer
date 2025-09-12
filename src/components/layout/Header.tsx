@@ -4,7 +4,8 @@ import {
   DocumentTextIcon, 
   ChartBarIcon, 
   HomeIcon,
-  SparklesIcon
+  SparklesIcon,
+  BriefcaseIcon
 } from '@heroicons/react/24/outline';
 
 const Header: React.FC = () => {
@@ -14,6 +15,7 @@ const Header: React.FC = () => {
     { name: 'Home', href: '/', icon: HomeIcon },
     { name: 'Upload', href: '/upload', icon: DocumentTextIcon },
     { name: 'Analysis', href: '/analyze', icon: ChartBarIcon },
+    { name: 'Job Search', href: '/job-search', icon: BriefcaseIcon },
     { name: 'Features', href: '/features', icon: SparklesIcon },
   ];
 

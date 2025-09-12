@@ -108,7 +108,7 @@ The AIResumeAnalyzer service is initialized with configuration for the OpenAI-co
 
 **Initialization Parameters**:
 - **apiKey**: Retrieved from `import.meta.env.VITE_FXN_API_KEY` with 'demo-key' fallback
-- **baseURL**: Points to 'https://api.function.network/v1' for Function Network API
+- **baseURL**: Points to 'https://api.function.network/v1' for Openrouter API
 - **dangerouslyAllowBrowser**: true (required for client-side API calls in demo mode)
 
 The service uses the Llama 3.3 70B model with JSON response formatting for structured output.
@@ -123,7 +123,7 @@ The service uses the Llama 3.3 70B model with JSON response formatting for struc
 sequenceDiagram
 participant Client as "Frontend"
 participant Analyzer as "AIResumeAnalyzer"
-participant API as "Function Network API"
+participant API as "Openrouter API"
 Client->>Analyzer : analyzeResume(text, options)
 Analyzer->>Analyzer : buildSystemPrompt()
 Analyzer->>Analyzer : buildUserPrompt()

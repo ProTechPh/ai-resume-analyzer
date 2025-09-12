@@ -14,13 +14,13 @@ const CookiePolicyPage: React.FC = () => {
       type: 'Essential Cookies',
       icon: ShieldCheckIcon,
       required: true,
-      description: 'These cookies are necessary for the website and AI services to function and cannot be switched off.',
-      purpose: 'Authentication, security, AI service functionality, basic functionality',
+      description: 'These cookies are necessary for the website and services to function and cannot be switched off.',
+      purpose: 'Authentication, security, service functionality, basic functionality',
       retention: 'Session or up to 1 year',
       examples: [
-        'Session management for AI analysis process',
+        'Session management for analysis process',
         'Security and fraud prevention',
-        'AI service routing and load balancing',
+        'Service routing and load balancing',
         'Basic functionality and navigation'
       ]
     },
@@ -28,28 +28,28 @@ const CookiePolicyPage: React.FC = () => {
       type: 'Analytics Cookies',
       icon: EyeIcon,
       required: false,
-      description: 'Help us understand how visitors interact with our AI services by collecting anonymous information.',
-      purpose: 'AI service analytics and performance monitoring',
+      description: 'Help us understand how visitors interact with our resume analysis and job search services by collecting anonymous information.',
+      purpose: 'Service analytics and performance monitoring',
       retention: 'Up to 2 years',
       examples: [
-        'AI analysis usage statistics',
-        'Feature utilization tracking (embedding, image generation, transcription)',
-        'User behavior patterns with AI tools',
-        'AI service performance metrics'
+        'Resume analysis usage statistics',
+        'Job search feature utilization tracking',
+        'User behavior patterns with our tools',
+        'Service performance metrics'
       ]
     },
     {
       type: 'Functional Cookies',
       icon: CogIcon,
       required: false,
-      description: 'Enable enhanced functionality and personalization for AI services, such as remembering your preferences.',
-      purpose: 'AI service user experience enhancement',
+      description: 'Enable enhanced functionality and personalization, such as remembering your preferences.',
+      purpose: 'User experience enhancement',
       retention: 'Up to 1 year',
       examples: [
-        'AI analysis preferences',
-        'Preferred resume analysis features',
-        'Audio/video processing settings',
-        'Visual generation style preferences'
+        'Resume analysis preferences',
+        'Job search filter settings',
+        'Preferred analysis features',
+        'Interface customizations'
       ]
     },
     {
@@ -71,17 +71,17 @@ const CookiePolicyPage: React.FC = () => {
   const thirdPartyServices = [
     {
       name: 'Google Analytics',
-      purpose: 'Website and AI service analytics',
-      dataCollected: 'IP address, browser information, page views, AI feature usage',
+      purpose: 'Website and service analytics',
+      dataCollected: 'IP address, browser information, page views, feature usage',
       retention: '26 months',
       privacyPolicy: 'https://policies.google.com/privacy'
     },
     {
-      name: 'Function Network AI',
-      purpose: 'AI model processing',
-      dataCollected: 'Temporary processing data (immediately deleted)',
-      retention: 'No retention - immediate deletion',
-      privacyPolicy: 'https://function.network/privacy'
+      name: 'Job Search APIs',
+      purpose: 'Multi-platform job search functionality',
+      dataCollected: 'Search queries (no personal data stored)',
+      retention: 'No retention - immediate processing only',
+      privacyPolicy: 'https://theirstack.com/en/docs/legal/privacy-policy'
     },
     {
       name: 'Content Delivery Network',
@@ -106,7 +106,7 @@ const CookiePolicyPage: React.FC = () => {
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Learn about how we use cookies and similar technologies to enhance your experience 
-            on our AI-powered platform while maintaining our privacy-first approach.
+            on our resume analysis and job search platform while maintaining our privacy-first approach.
           </p>
         </div>
 
@@ -121,13 +121,13 @@ const CookiePolicyPage: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-900">What Are Cookies?</h2>
           <p className="text-gray-600 leading-relaxed">
             Cookies are small text files that are stored on your device when you visit our website. 
-            Since our AI service requires no account creation and stores no personal data, our cookie usage 
-            is minimal and focused on basic functionality and improving your AI-powered analysis experience.
+            Since our service requires no account creation and stores no personal data, our cookie usage 
+            is minimal and focused on basic functionality and improving your resume analysis and job search experience.
           </p>
           <p className="text-gray-600 leading-relaxed">
             We use cookies and similar technologies primarily for essential functionality, 
-            basic analytics to improve our AI services, and optional preferences you might set 
-            during your resume analysis sessions.
+            basic analytics to improve our services, and optional preferences you might set 
+            during your resume analysis and job search sessions.
           </p>
         </div>
       </section>

@@ -458,7 +458,7 @@ cp .env.example .env
 ```
 
 
-Edit the `.env` file to include your Function Network API key:
+Edit the `.env` file to include your Openrouter API key:
 
 ```env
 VITE_FXN_API_KEY=your_function_network_api_key_here
@@ -821,7 +821,7 @@ participant User as "User"
 participant UI as "UI Components"
 participant Context as "AnalysisContext"
 participant Service as "AIResumeAnalyzer"
-participant API as "Function Network API"
+participant API as "Openrouter API"
 User->>UI : Upload resume file
 UI->>Context : Dispatch SET_FILE action
 Context->>UI : Update state

@@ -343,3 +343,203 @@ export interface FilterOptions {
   priority?: Priority;
   applied?: boolean;
 }
+
+// Job Search Types
+export type JobType = 'full_time' | 'part_time' | 'contract' | 'temporary' | 'internship';
+export type ExperienceRange = 'entry' | 'mid' | 'senior' | 'executive';
+export type SalaryPeriod = 'annually' | 'monthly' | 'weekly' | 'daily' | 'hourly';
+export type LocationType = 'remote' | 'hybrid' | 'onsite';
+
+export interface JobListing {
+  id: string;
+  title: string;
+  company: string | { display_name: string; __CLASS__?: string };
+  description: string;
+  location: JobLocation;
+  salary?: JobSalary;
+  jobType: JobType;
+  contractTime?: string;
+  category: string;
+  redirect_url: string;
+  created: string;
+  adref: string;
+  __CLASS__: string;
+  latitude?: number;
+  longitude?: number;
+  tags?: string[];
+  source?: string; // Job source provider
+}
+
+export interface JobLocation {
+  area: string[];
+  display_name: string;
+}
+
+export interface JobSalary {
+  min: number;
+  max: number;
+  currency: string;
+  period: SalaryPeriod;
+}
+
+export interface JobSearchCriteria {
+  keywords?: string;
+  location?: string;
+  distance?: number; // in miles/km
+  salary_min?: number;
+  salary_max?: number;
+  job_type?: JobType;
+  contract_time?: string;
+  category?: string;
+  sort_by?: 'relevance' | 'salary' | 'date';
+  sort_dir?: 'up' | 'down';
+  results_per_page?: number;
+  page?: number;
+  permanent?: boolean;
+  what_exclude?: string;
+  where_exclude?: string;
+  full_time?: boolean;
+  part_time?: boolean;
+  contract?: boolean;
+}
+
+export interface JobSearchResults {
+  results: JobListing[];
+  count: number;
+  mean: number;
+  __CLASS__: string;
+}
+
+export interface JobRecommendation {
+  job: JobListing;
+  matchScore: number;
+  matchingSkills: string[];
+  missingSkills: string[];
+  locationMatch: boolean;
+  salaryMatch?: boolean;
+  experienceMatch: boolean;
+  reasons: string[];
+}
+
+export interface JobSearchState {
+  isSearching: boolean;
+  results: JobListing[];
+  recommendations: JobRecommendation[];
+  criteria: JobSearchCriteria;
+  error: string | null;
+  totalCount: number;
+  currentPage: number;
+  hasMore: boolean;
+}
+
+export interface JobMatchingOptions {
+  userSkills: Skill[];
+  preferredLocation?: string;
+  maxDistance?: number;
+  salaryRange?: {
+    min: number;
+    max: number;
+  };
+  experienceLevel: ExperienceLevel;
+  jobTypes: JobType[];
+  preferRemote?: boolean;
+}
+
+export interface LocationSuggestion {
+  name: string;
+  canonical_name: string;
+  location_type: string;
+  area: string[];
+  latitude?: number;
+  longitude?: number;
+}
+
+export interface CategoryInfo {
+  category: string;
+  label: string;
+  tag: string;
+}
+
+// TheirStack API Types - Updated to match actual API response
+export interface TheirStackJob {
+  id: number;
+  job_title: string;
+  job_description?: string;
+  url?: string;
+  date_posted: string;
+  has_blurred_data?: boolean;
+  company?: string; // Deprecated field
+  final_url?: string;
+  source_url?: string;
+  location?: string; // Deprecated
+  short_location?: string; // Deprecated
+  long_location?: string; // Deprecated
+  state_code?: string;
+  latitude?: number;
+  longitude?: number;
+  country_code?: string;
+  company_data?: {
+    id?: number;
+    name?: string;
+    domain?: string;
+    linkedin_url?: string;
+    description?: string;
+    employee_count?: number;
+    founded_year?: number;
+    industry?: string;
+    country_code?: string;
+    city?: string;
+    state?: string;
+    technologies?: Array<{
+      id: number;
+      name: string;
+      slug: string;
+      category?: string;
+    }>;
+  };
+  job_locations?: Array<{
+    id: number;
+    display_name: string;
+    country_code: string;
+    city?: string;
+    state?: string;
+    latitude?: number;
+    longitude?: number;
+  }>;
+  matching_phrases?: {
+    job_title?: string[];
+    job_description?: string[];
+    job_technology_slug?: string[];
+  };
+}
+
+export interface TheirStackSearchParams {
+  page?: number;
+  limit?: number;
+  offset?: number;
+  posted_at_max_age_days?: number;
+  job_title_or?: string[];
+  job_title_pattern_or?: string[];
+  job_description_pattern_or?: string[];
+  job_country_code_or?: string[];
+  job_location_pattern_or?: string[];
+  job_technology_slug_or?: string[];
+  company_name_or?: string[];
+  include_total_results?: boolean;
+  blur_company_data?: boolean;
+}
+
+export interface TheirStackMetadata {
+  total_results?: number;
+  page: number;
+  limit: number;
+  offset: number;
+  returned_results: number;
+}
+
+export interface TheirStackResponse {
+  metadata: TheirStackMetadata;
+  data: TheirStackJob[];
+}
+
+export type JobSearchProvider = 'theirstack';

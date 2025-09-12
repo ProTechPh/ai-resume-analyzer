@@ -8,7 +8,6 @@ const PrivacyPolicyPage: React.FC = () => {
       content: `We collect minimal information to provide our service:
 
 • Resume content you upload for analysis (temporarily processed and immediately deleted)
-• Audio/video files for transcription (processed in memory, never stored)
 • Basic usage analytics (anonymized and aggregated)
 • Communication history with our support team (only if you contact us)
 
@@ -16,13 +15,15 @@ We do NOT collect:
 • Personal account information (no accounts required)
 • Email addresses or contact details (unless you contact support)
 • Login credentials or passwords
-• Long-term storage of your resume content or multimedia files`
+• Long-term storage of your resume content`
     },
     {
       title: 'AI Service Data Processing',
       content: `Our AI services process your data temporarily for analysis:
 
-• Advanced AI Model: Processes text content for resume analysis (real-time, no storage)
+• Resume Analysis: Processes text content for comprehensive resume evaluation (real-time, no storage)
+• Job Matching: Analyzes your skills to match with relevant opportunities (temporary processing)
+• Skills Assessment: Evaluates your professional skills and experience (no data retention)
 
 All AI processing occurs in real-time with immediate deletion of your content. Our AI service does not retain, learn from, or store your personal resume data.`
     },
@@ -31,13 +32,14 @@ All AI processing occurs in real-time with immediate deletion of your content. O
       content: `We use the minimal information we collect to:
 
 • Process and analyze uploaded resumes using our AI algorithms (temporarily, then deleted)
-• Provide immediate analysis results and recommendations
+• Search and match jobs across multiple platforms based on your skills
+• Provide immediate analysis results and personalized job recommendations
 • Monitor and analyze general usage trends (anonymized data only)
 • Respond to your questions if you contact our support team
-• Improve our AI algorithms and service quality
+• Improve our AI algorithms and job matching capabilities
 • Detect and prevent technical issues or abuse
 
-Note: Your content is processed by our advanced AI model but never stored permanently. All processing occurs in real-time with immediate deletion.`
+Note: Your content is processed by our AI models for analysis and job matching but never stored permanently. All processing occurs in real-time with immediate deletion.`
     },
     {
       title: 'Information Sharing and Disclosure',
@@ -140,7 +142,7 @@ We encourage you to review this policy periodically to stay informed about how w
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             We are committed to protecting your privacy and being transparent about how our AI-powered 
-            services collect, use, and protect your personal information across all our processing capabilities.
+            resume analysis and job search services collect, use, and protect your personal information.
           </p>
         </div>
 
@@ -156,9 +158,9 @@ We encourage you to review this policy periodically to stay informed about how w
           <p className="text-gray-600 leading-relaxed">
             AI Resume Analyzer ("we," "our," or "us") - developed by Jericko Garcia - respects your privacy and has designed our service 
             with privacy-first principles. This Privacy Policy explains our minimal data collection practices 
-            when you use our resume analysis service, including our advanced AI capabilities such as language 
-            model analysis, embedding processing, image generation, and audio/video transcription. Since we 
-            don't require accounts or store your content, this policy is simpler than most.
+            when you use our resume analysis and job search services, including our AI-powered resume evaluation 
+            and multi-platform job matching capabilities. Since we don't require accounts or store your content, 
+            this policy is simpler than most.
           </p>
           <p className="text-gray-600 leading-relaxed">
             By using our Service, you agree to our privacy practices described below. Our approach 

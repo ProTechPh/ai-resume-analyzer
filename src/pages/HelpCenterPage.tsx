@@ -7,7 +7,8 @@ import {
   CogIcon,
   UserCircleIcon,
   ShieldCheckIcon,
-  SparklesIcon
+  SparklesIcon,
+  BriefcaseIcon
 } from '@heroicons/react/24/outline';
 
 const HelpCenterPage: React.FC = () => {
@@ -19,7 +20,7 @@ const HelpCenterPage: React.FC = () => {
     { id: 'getting-started', name: 'Getting Started', icon: DocumentTextIcon },
     { id: 'ai-features', name: 'AI Features', icon: SparklesIcon },
     { id: 'analysis', name: 'Resume Analysis', icon: ChartBarIcon },
-
+    { id: 'job-search', name: 'Job Search', icon: BriefcaseIcon },
     { id: 'account', name: 'Account Support', icon: UserCircleIcon },
     { id: 'technical', name: 'Technical Issues', icon: CogIcon },
     { id: 'security', name: 'Security & Privacy', icon: ShieldCheckIcon }
@@ -39,17 +40,33 @@ const HelpCenterPage: React.FC = () => {
     {
       category: 'ai-features',
       question: 'What AI technology powers your analysis?',
-      answer: 'We use advanced AI language models for comprehensive text analysis. Our AI provides detailed insights into content quality, structure, ATS compatibility, and generates actionable recommendations for improvement.'
+      answer: 'We use advanced AI language models for comprehensive text analysis, including content quality assessment, ATS compatibility checking, and skills analysis. Our AI provides detailed insights and generates actionable recommendations for improvement.'
     },
     {
       category: 'ai-features',
       question: 'How does the AI analyze my resume?',
       answer: 'Our AI analyzes your resume using advanced natural language processing to evaluate content quality, structure, keywords, formatting, and ATS compatibility. It identifies strengths, weaknesses, and provides specific recommendations to improve your resume\'s effectiveness.'
     },
-
-
-
-
+    {
+      category: 'job-search',
+      question: 'How does the job search feature work?',
+      answer: 'Our job search feature searches across 18+ premium job platforms simultaneously, including LinkedIn, Glassdoor, and Indeed. It uses AI to match your skills with relevant opportunities and provides exactly 5 curated job recommendations based on your resume.'
+    },
+    {
+      category: 'job-search',
+      question: 'What job platforms do you search?',
+      answer: 'We search across LinkedIn, Glassdoor, Indeed, and 15+ other premium job platforms simultaneously. This comprehensive approach ensures you see the best opportunities from multiple sources in one place.'
+    },
+    {
+      category: 'job-search',
+      question: 'How are job recommendations filtered?',
+      answer: 'We use 25+ filtering criteria including job type, company size, tech stack, salary range, location, experience level, and more. Our AI analyzes your resume to automatically apply the most relevant filters for your profile.'
+    },
+    {
+      category: 'job-search',
+      question: 'Why do I only see 5 job recommendations?',
+      answer: 'We focus on quality over quantity. Our AI curates exactly 5 of the most relevant opportunities that best match your skills and experience. This approach saves you time by eliminating irrelevant listings and focusing on your best matches.'
+    },
     {
       category: 'getting-started',
       question: 'Is there a file size limit?',
@@ -157,7 +174,8 @@ const HelpCenterPage: React.FC = () => {
             <span className="text-primary-600">Help You?</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Find answers to common questions about our AI-powered resume analysis, learn how our advanced language model works, and discover how to make the most of our platform.
+            Find answers to common questions about our AI-powered resume analysis, multi-platform job search, 
+            and discover how to make the most of our comprehensive career platform.
           </p>
         </div>
 

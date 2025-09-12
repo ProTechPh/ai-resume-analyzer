@@ -4,6 +4,7 @@ export { default as AnalysisPage } from './AnalysisPage';
 export { default as ResultsPage } from './ResultsPage';
 export { default as DetailedReportPage } from './DetailedReportPage';
 export { default as SampleAnalysisPage } from './SampleAnalysisPage';
+export { default as JobSearchPage } from './JobSearchPage';
 
 // Product pages
 export { default as FeaturesPage } from './FeaturesPage';

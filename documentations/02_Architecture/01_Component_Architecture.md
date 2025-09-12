@@ -15,7 +15,7 @@
 10. [Error Handling and User Feedback](#error-handling-and-user-feedback)
 
 ## Introduction
-The ai-resume-analyzer is a React-based web application designed to analyze resumes through AI-powered insights. It enables users to upload resume files in various formats (PDF, DOCX, images), extracts text content using specialized libraries, and processes the content via OpenAI's API to generate comprehensive feedback on resume quality, skills, ATS compatibility, and improvement recommendations. The architecture emphasizes separation of concerns, performance optimization through lazy loading, and robust state management using React Context and React Query.
+The ai-resume-analyzer is a React-based web application designed to analyze resumes through AI-powered insights and provide curated job search results. It enables users to upload resume files in various formats (PDF, DOCX, images), extracts text content using specialized libraries, processes the content via Function Network API to generate comprehensive feedback on resume quality, skills, ATS compatibility, and improvement recommendations, while simultaneously searching across 18+ job platforms to provide exactly 5 curated job matches. The architecture emphasizes separation of concerns, performance optimization through lazy loading, and robust state management using React Context and React Query.
 
 **Section sources**
 - [App.tsx](../../src/App.tsx#L1-L157)
@@ -86,10 +86,10 @@ utils --> services
 ## Core Components
 The application's core functionality revolves around three main component categories:
 - **UI Components**: Presentational elements in the `components` directory
-- **Business Logic Services**: In `services` directory handling AI analysis and file processing
-- **Utilities**: File format handling, export functions, and session management in `utils`
+- **Business Logic Services**: In `services` directory handling AI analysis, job search, and file processing
+- **Utilities**: File format handling, job matching algorithms, export functions, and session management in `utils`
 
-Key files include `AnalysisContext.tsx` for global state, `AIResumeAnalyzer.ts` for OpenAI integration, and `FileProcessor.ts` for multi-format text extraction.
+Key files include `AnalysisContext.tsx` for global state, `AIResumeAnalyzer.ts` for Function Network integration, `MultiProviderJobSearchService.ts` for job search across multiple platforms, and `FileProcessor.ts` for multi-format text extraction.
 
 **Section sources**
 - [AnalysisContext.tsx](../../src/context/AnalysisContext.tsx#L1-L280)
@@ -112,14 +112,16 @@ Context[React Context API<br/>AnalysisContext]
 Query[React Query<br/>API Caching]
 end
 subgraph "External Services"
-OpenAI[OpenAI API]
+FunctionNetwork[Function Network API]
+JobPlatforms[18+ Job Platforms]
 Browser[Browser APIs<br/>File System]
 end
 UI --> Context
 Logic --> Context
 Utils --> Logic
 Context --> Logic
-Logic --> OpenAI
+Logic --> FunctionNetwork
+Logic --> JobPlatforms
 Utils --> Browser
 UI --> Utils
 ```
@@ -220,7 +222,7 @@ participant Upload as "FileUpload Component"
 participant Context as "AnalysisContext"
 participant Processor as "FileProcessor"
 participant AI as "AIResumeAnalyzer"
-participant OpenAI as "OpenAI API"
+participant FunctionNetwork as "Function Network API"
 User->>Upload : Selects resume file
 Upload->>Context : uploadFile(file)
 Context->>Processor : validateFile(file)
@@ -230,8 +232,8 @@ Processor-->>Context : extractedText
 Context->>Context : Update state with file and text
 User->>Context : Requests analysis
 Context->>AI : startAnalysis(options)
-AI->>OpenAI : POST /chat/completions
-OpenAI-->>AI : Analysis response
+AI->>FunctionNetwork : POST /chat/completions
+FunctionNetwork-->>AI : Analysis response
 AI-->>Context : Analysis results
 Context->>Context : Update state with results
 Context-->>UI : State change triggers re-render
@@ -346,16 +348,18 @@ AI[AIResumeAnalyzer]
 API[APIClient]
 end
 subgraph "External APIs"
-OpenAI[OpenAI API]
+FunctionNetwork[Function Network API]
+JobPlatforms[18+ Job Platforms]
 Browser[Browser OCR APIs]
 end
 AI --> API
-API --> OpenAI
+API --> FunctionNetwork
+API --> JobPlatforms
 FileProcessor --> Browser
 ```
 
 
-The `APIClient.ts` service handles HTTP communication with OpenAI, while the `OCRService.ts` interfaces with browser-based OCR capabilities for image processing.
+The `APIClient.ts` service handles HTTP communication with Function Network API and job search platforms, while the `OCRService.ts` interfaces with browser-based OCR capabilities for image processing.
 
 **Diagram sources**
 - [AIResumeAnalyzer.ts](../../src/services/AIResumeAnalyzer.ts)

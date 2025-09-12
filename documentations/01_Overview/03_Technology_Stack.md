@@ -51,7 +51,7 @@ export default defineConfig({
   plugins: [react()],
   optimizeDeps: {
     include: ['buffer', 'process', 'util'],
-    exclude: ['pdfjs-dist', 'tesseract.js', 'mammoth', 'openai', 'unpdf']
+    exclude: ['pdfjs-dist', 'tesseract.js', 'mammoth', 'unpdf']
   },
   build: {
     rollupOptions: {
@@ -59,7 +59,6 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'ui-vendor': ['@headlessui/react', '@heroicons/react'],
-          'ai-vendor': ['openai'],
           'pdf-vendor': ['pdfjs-dist', 'react-pdf'],
           'file-vendor': ['mammoth', 'file-saver']
         }
@@ -97,8 +96,12 @@ export default defineConfig({
 ## External Services
 
 ### AI and Machine Learning
-- **OpenAI 5.20.0**: OpenAI API client for AI-powered resume analysis
-- **Function Network API**: Custom AI service endpoint for resume processing
+- **Openrouter API**: Custom AI service endpoint for resume processing and analysis
+
+### Job Search Integration
+- **Multi-Platform Job Search**: Search across LinkedIn, Indeed, and 16+ premium job sites
+- **Advanced Job Filtering**: Filter by 25+ criteria including job type, company size, tech stack, and salary
+- **Smart Job Matching**: AI-powered algorithm for skill-to-job compatibility scoring
 
 ### Document Processing
 - **PDF.js (pdfjs-dist) 5.4.149**: PDF parsing and rendering library
@@ -153,7 +156,6 @@ export default defineConfig({
 ### Specialized Libraries
 ```json
 {
-  "openai": "^5.20.0",
   "pdfjs-dist": "^5.4.149",
   "mammoth": "^1.10.0",
   "tesseract.js": "^6.0.1",

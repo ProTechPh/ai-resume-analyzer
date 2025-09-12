@@ -64,7 +64,7 @@ VITE_NODE_ENV=production
 ```
 
 ### 3. API Key Setup
-1. Sign up for Function Network API at [https://function.network](https://function.network)
+1. Sign up for Openrouter API at [https://function.network](https://function.network)
 2. Generate an API key from your dashboard
 3. Add the key to your `.env` file
 4. **Never commit API keys to version control**

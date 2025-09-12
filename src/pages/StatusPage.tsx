@@ -11,7 +11,8 @@ import {
   SparklesIcon,
   EnvelopeIcon,
   DevicePhoneMobileIcon,
-  XMarkIcon
+  XMarkIcon,
+  BriefcaseIcon
 } from '@heroicons/react/24/outline';
 
 const StatusPage: React.FC = () => {
@@ -66,7 +67,14 @@ const StatusPage: React.FC = () => {
       description: 'Advanced AI for resume analysis',
       icon: SparklesIcon
     },
-
+    {
+      name: 'Job Search Service',
+      status: 'operational',
+      uptime: '99.96%',
+      responseTime: '3.2s',
+      description: 'Multi-platform job search across 18+ sites',
+      icon: BriefcaseIcon
+    },
     {
       name: 'File Processing',
       status: 'operational',
@@ -227,7 +235,8 @@ const StatusPage: React.FC = () => {
             <span className="text-primary-600">Status</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Real-time status updates for all AI Resume Analyzer services including our advanced AI analysis engine and infrastructure.
+            Real-time status updates for all AI Resume Analyzer services including our advanced AI analysis engine, 
+            multi-platform job search, and core infrastructure.
           </p>
         </div>
 

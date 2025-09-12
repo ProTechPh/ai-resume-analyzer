@@ -11,56 +11,55 @@ import {
   LightBulbIcon,
   TrophyIcon,
   RocketLaunchIcon,
-  PhotoIcon,
-  SpeakerWaveIcon,
   MagnifyingGlassIcon,
-  PaintBrushIcon
+  BriefcaseIcon,
+  FunnelIcon
 } from '@heroicons/react/24/outline';
 
 const FeaturesPage: React.FC = () => {
   const mainFeatures = [
     {
       icon: SparklesIcon,
-      title: 'Advanced AI Analysis',
-      description: 'State-of-the-art AI models including Llama 3.3, BGE embeddings, DALL-E 3, and Whisper analyze every aspect of your resume.',
+      title: 'AI-Powered Resume Analysis',
+      description: 'Advanced AI algorithms analyze your resume content, structure, and formatting for comprehensive insights and optimization.',
       benefits: [
-        'Latest Llama 3.3 70B model for enhanced text analysis',
-        'BGE embeddings for precise job-resume matching',
-        'Advanced natural language processing',
-        'Context-aware improvement recommendations'
+        'Comprehensive content quality assessment',
+        'ATS compatibility optimization',
+        'Skills gap identification and recommendations',
+        'Industry-specific improvement suggestions'
+      ]
+    },
+    {
+      icon: BriefcaseIcon,
+      title: 'Multi-Platform Job Search',
+      description: 'Search simultaneously across Indeed, LinkedIn, and 16+ premium job sites to find opportunities that match your skills.',
+      benefits: [
+        'Search across 18+ job platforms simultaneously',
+        'Real-time job matching based on your resume',
+        'Access to premium job sources',
+        'Curated top 5 job recommendations'
+      ]
+    },
+    {
+      icon: FunnelIcon,
+      title: 'Advanced Job Filtering',
+      description: 'Filter job opportunities by 25+ criteria including job type, company size, tech stack, salary, and location.',
+      benefits: [
+        '25+ filtering criteria available',
+        'Salary range and location filtering',
+        'Company size and industry preferences',
+        'Technology stack matching'
       ]
     },
     {
       icon: MagnifyingGlassIcon,
-      title: 'Intelligent Job Matching',
-      description: 'Our embedding service analyzes semantic similarity between your resume and job descriptions for perfect matches.',
+      title: 'Smart Job Matching',
+      description: 'AI-powered algorithm analyzes job descriptions and matches them to your exact skills and experience level.',
       benefits: [
-        'Semantic similarity analysis',
-        'Skill gap identification',
+        'Semantic skill matching',
+        'Experience level compatibility',
         'Job-resume compatibility scoring',
-        'Missing keyword detection'
-      ]
-    },
-    {
-      icon: PhotoIcon,
-      title: 'Visual Resume Templates',
-      description: 'AI-generated resume templates and visual charts tailored to your industry and experience level.',
-      benefits: [
-        'Industry-specific template generation',
-        'Professional visualization charts',
-        'Custom color schemes and layouts',
-        'ATS-friendly design principles'
-      ]
-    },
-    {
-      icon: SpeakerWaveIcon,
-      title: 'Audio & Video Processing',
-      description: 'Transcribe and analyze video resumes, audio presentations, and convert spoken content to structured resumes.',
-      benefits: [
-        'High-quality audio/video transcription',
-        'Communication skills assessment',
-        'Audio-to-resume conversion',
-        'Video presentation analysis'
+        'Missing skill identification'
       ]
     },
     {
@@ -91,55 +90,55 @@ const FeaturesPage: React.FC = () => {
     {
       icon: ShieldCheckIcon,
       title: 'Privacy & Security',
-      description: 'Complete privacy with no data storage - your resume is analyzed and immediately discarded.'
-    },
-    {
-      icon: PaintBrushIcon,
-      title: 'AI-Generated Visuals',
-      description: 'Create professional resume templates, skill icons, and career progression charts automatically.'
+      description: 'Complete privacy with client-side processing - your resume is analyzed locally and never stored on servers.'
     },
     {
       icon: GlobeAltIcon,
       title: 'Multi-Format Support',
-      description: 'Analyze text resumes, audio presentations, video interviews, and convert between formats.'
+      description: 'Analyze resumes in PDF, DOCX, and TXT formats with intelligent text extraction and processing.'
     },
     {
       icon: ClockIcon,
       title: 'Real-Time Analysis',
-      description: 'Get instant feedback and recommendations within seconds using advanced AI models.'
+      description: 'Get instant feedback and job recommendations within seconds using optimized AI processing.'
     },
     {
       icon: UserGroupIcon,
       title: 'Industry Insights',
-      description: 'Tailored recommendations based on your target industry using semantic analysis.'
+      description: 'Tailored recommendations based on your target industry and current market trends.'
     },
     {
       icon: LightBulbIcon,
-      title: 'Smart Content Generation',
-      description: 'AI-powered suggestions for resume content, visual elements, and presentation improvements.'
+      title: 'Smart Content Suggestions',
+      description: 'AI-powered suggestions for resume content improvements and professional development.'
+    },
+    {
+      icon: BriefcaseIcon,
+      title: 'Job Market Intelligence',
+      description: 'Stay informed about job market trends and opportunities in your field across multiple platforms.'
     }
   ];
 
   const comparisonFeatures = [
     {
-      feature: 'AI Models',
-      us: 'Llama 3.3 70B + BGE + DALL-E 3 + Whisper',
-      competitors: 'Basic keyword matching'
+      feature: 'Job Search Coverage',
+      us: '18+ job platforms simultaneously',
+      competitors: 'Single platform or limited sources'
     },
     {
-      feature: 'Job Matching',
-      us: 'Semantic similarity analysis',
-      competitors: 'Limited keyword comparison'
+      feature: 'Job Filtering',
+      us: '25+ filtering criteria',
+      competitors: 'Basic keyword filtering'
     },
     {
-      feature: 'Visual Generation',
-      us: 'AI-generated templates & charts',
-      competitors: 'Static templates only'
+      feature: 'Job Recommendations',
+      us: 'Curated top 5 quality matches',
+      competitors: 'Overwhelming lists or limited results'
     },
     {
-      feature: 'Audio/Video Support',
-      us: 'Full transcription & analysis',
-      competitors: 'Text files only'
+      feature: 'Resume Analysis',
+      us: 'Comprehensive AI-powered analysis',
+      competitors: 'Basic template checking'
     },
     {
       feature: 'Processing Speed',
@@ -148,8 +147,8 @@ const FeaturesPage: React.FC = () => {
     },
     {
       feature: 'Privacy',
-      us: 'No data storage',
-      competitors: 'Data retention policies'
+      us: 'Client-side processing, no data storage',
+      competitors: 'Server-side with data retention'
     }
   ];
 
@@ -163,9 +162,8 @@ const FeaturesPage: React.FC = () => {
             <span className="text-primary-600">Career Success</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Discover how our comprehensive suite of AI-powered tools including advanced language models, 
-            embedding analysis, image generation, and audio/video processing can transform your resume 
-            and accelerate your career growth.
+            Discover how our comprehensive AI-powered resume analysis and multi-platform job search 
+            can transform your career prospects with smart matching and curated opportunities.
           </p>
         </div>
       </section>
@@ -177,7 +175,7 @@ const FeaturesPage: React.FC = () => {
             Core Features
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Everything you need to create a standout resume
+            Everything you need to optimize your resume and find your perfect job
           </p>
         </div>
 
