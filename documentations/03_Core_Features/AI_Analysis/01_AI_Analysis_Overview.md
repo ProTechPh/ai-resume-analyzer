@@ -85,8 +85,6 @@ E --> F[Parses JSON response]
 F --> G[Formats analysis results]
 G --> H[AnalysisContext updates state]
 H --> I[UI components display results]
-style A fill:#f9f,stroke:#333
-style I fill:#bbf,stroke:#333
 ```
 
 

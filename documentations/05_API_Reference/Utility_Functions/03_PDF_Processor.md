@@ -224,9 +224,6 @@ C --> G[tesseract.js]
 B --> H[ResumeMetadata]
 C --> I[ProcessingResult]
 A --> J[ResumeMetadata]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
 ```
 
 

@@ -73,14 +73,6 @@ B --> E[LazyAIResumeAnalyzer]
 E --> F[AIResumeAnalyzer]
 F --> G[OpenAI API]
 F --> H[Mock Data Fallback]
-style A fill:#f9f,stroke:#333
-style C fill:#f9f,stroke:#333
-style D fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style E fill:#ffcc00,stroke:#333
-style F fill:#ffcc00,stroke:#333
-style G fill:#cfc,stroke:#333
-style H fill:#fcc,stroke:#333
 ```
 
 
@@ -136,8 +128,6 @@ SystemPrompt --> BuildUser["buildUserPrompt()"]
 BuildUser --> UserPrompt["Construct user prompt with resume text and job description"]
 UserPrompt --> Combine["Combine prompts for API request"]
 Combine --> End([Return prompts])
-style Start fill:#f9f,stroke:#333
-style End fill:#f9f,stroke:#333
 ```
 
 
@@ -210,8 +200,6 @@ B --> |Yes| F["Use existing analyzer"]
 E --> G["Call analyzeResume on analyzer"]
 F --> G
 G --> H([Return results])
-style A fill:#f9f,stroke:#333
-style H fill:#f9f,stroke:#333
 ```
 
 
@@ -232,9 +220,6 @@ Context[AnalysisContext] --> Lazy
 Types --> AI
 Types --> Lazy
 Types --> Context
-style OpenAI fill:#cfc,stroke:#333
-style Utils fill:#cfc,stroke:#333
-style Types fill:#cfc,stroke:#333
 ```
 
 

@@ -37,13 +37,6 @@ C --> D["Mock Browser APIs"]
 D --> E["Initialize Test Framework"]
 E --> F["Run Test Suites"]
 F --> G["Generate Coverage Report"]
-style A fill:#4C97FF,stroke:#333
-style B fill:#4C97FF,stroke:#333
-style C fill:#4C97FF,stroke:#333
-style D fill:#4C97FF,stroke:#333
-style E fill:#4C97FF,stroke:#333
-style F fill:#4C97FF,stroke:#333
-style G fill:#4C97FF,stroke:#333
 ```
 
 
@@ -359,14 +352,6 @@ C --> |No| E["Display Error Message"]
 D --> F["Analyze Resume with AI"]
 F --> G["Generate ScoreCard"]
 G --> H["Display Results"]
-style A fill:#F9D5E5,stroke:#333
-style B fill:#F9D5E5,stroke:#333
-style C fill:#F9D5E5,stroke:#333
-style D fill:#F9D5E5,stroke:#333
-style E fill:#F9D5E5,stroke:#333
-style F fill:#F9D5E5,stroke:#333
-style G fill:#F9D5E5,stroke:#333
-style H fill:#F9D5E5,stroke:#333
 ```
 
 

@@ -285,9 +285,6 @@ C --> F[tesseract.js]
 C --> G[Types]
 B --> G[Types]
 A --> G[Types]
-style A fill:#f9f,stroke:#333
-style C fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
 ```
 
 

@@ -43,10 +43,6 @@ flowchart TD
 A[File Upload] --> B[Text Extraction]
 B --> C[AI Analysis]
 C --> D[Complete]
-style A fill:#f0f0f0,stroke:#6b7280
-style B fill:#f0f0f0,stroke:#6b7280
-style C fill:#f0f0f0,stroke:#6b7280
-style D fill:#10b981,stroke:#059669
 ```
 
 
@@ -246,12 +242,6 @@ B --> C[Progress Updates Announced]
 C --> D[Current Task Description Updated]
 D --> E[Estimated Time Read Aloud]
 E --> F[Completion Announced with Success Message]
-style A fill:#f0f0f0,stroke:#6b7280
-style B fill:#f0f0f0,stroke:#6b7280
-style C fill:#f0f0f0,stroke:#6b7280
-style D fill:#f0f0f0,stroke:#6b7280
-style E fill:#f0f0f0,stroke:#6b7280
-style F fill:#10b981,stroke:#059669
 ```
 
 

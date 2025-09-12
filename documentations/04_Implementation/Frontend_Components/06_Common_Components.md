@@ -35,10 +35,6 @@ E --> C
 D --> A
 D --> B
 D --> C
-style A fill:#f0f8ff,stroke:#333
-style B fill:#f0f8ff,stroke:#333
-style C fill:#f0f8ff,stroke:#333
-style D fill:#e6f3ff,stroke:#333
 ```
 
 

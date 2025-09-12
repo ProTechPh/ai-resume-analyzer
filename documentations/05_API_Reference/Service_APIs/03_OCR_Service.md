@@ -73,9 +73,6 @@ H --> I[Aggregate Results]
 I --> J[Return OCR Text]
 D --> K[Perform OCR]
 K --> L[Return OCR Text]
-style C fill:#f9f,stroke:#333
-style G fill:#f9f,stroke:#333
-style H fill:#f9f,stroke:#333
 ```
 
 
@@ -183,9 +180,6 @@ E[FileProcessor] --> A
 F[OCRTest] --> A
 A --> G[FileReader]
 A --> H[Canvas API]
-style B fill:#ccf,stroke:#333
-style C fill:#ccf,stroke:#333
-style D fill:#cfc,stroke:#333
 ```
 
 

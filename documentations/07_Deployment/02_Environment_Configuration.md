@@ -34,12 +34,6 @@ D --> D2[VITE_GA_TRACKING_ID]
 
 E --> E1[VITE_NODE_ENV]
 E --> E2[VITE_BUILD_VERSION]
-
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#9f9,stroke:#333
-style D fill:#ff9,stroke:#333
-style E fill:#f99,stroke:#333
 ```
 
 ## Configuration Files

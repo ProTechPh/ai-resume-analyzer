@@ -50,9 +50,6 @@ end
 G --> U
 H --> S
 I --> AA
-style A fill:#f9f,stroke:#333
-style S fill:#bbf,stroke:#333
-style U fill:#bbf,stroke:#333
 ```
 
 
@@ -169,9 +166,6 @@ Q --> R[Receive JSON Analysis]
 R --> S[Format Results]
 S --> T[Update AnalysisContext]
 T --> U[Display Results to User]
-style A fill:#4CAF50,stroke:#333
-style D fill:#F44336,stroke:#333
-style U fill:#2196F3,stroke:#333
 ```
 
 

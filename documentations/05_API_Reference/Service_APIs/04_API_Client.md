@@ -76,8 +76,6 @@ H --> I[Error Handling]
 I --> J[Structured APIError]
 J --> A
 C --> I
-style B fill:#f9f,stroke:#333
-style F fill:#bbf,stroke:#333
 ```
 
 
@@ -198,9 +196,6 @@ D[AIResumeAnalyzer] --> A
 E[UploadPage] --> A
 F[AnalysisPage] --> A
 G[ResultsPage] --> A
-style A fill:#f96,stroke:#333
-style B fill:#69f,stroke:#333
-style C fill:#6f9,stroke:#333
 ```
 
 

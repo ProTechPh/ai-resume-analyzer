@@ -160,10 +160,6 @@ Progress --> Completed["ANALYSIS_COMPLETED action"]
 Completed --> Results["currentStep = 'completed'"]
 Error["SET_ERROR action"] --> ErrorState["currentStep = 'error'"]
 Reset["RESET_STATE action"] --> Start
-style Upload fill:#4CAF50,stroke:#388E3C
-style Analyze fill:#2196F3,stroke:#1976D2
-style Completed fill:#4CAF50,stroke:#388E3C
-style Error fill:#F44336,stroke:#D32F2F
 ```
 
 

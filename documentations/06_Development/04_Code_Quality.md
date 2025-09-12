@@ -35,12 +35,6 @@ D --> D3[E2E Tests]
 
 E --> E1[Prettier]
 E --> E2[EditorConfig]
-
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#9f9,stroke:#333
-style D fill:#ff9,stroke:#333
-style E fill:#f99,stroke:#333
 ```
 
 ### Code Quality Metrics

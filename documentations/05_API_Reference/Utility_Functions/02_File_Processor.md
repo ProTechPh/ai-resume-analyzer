@@ -176,8 +176,6 @@ Clean --> Validate["Validate Text Content"]
 Validate --> |Empty| Error["Throw No Text Error"]
 Validate --> |Valid| Metadata["Update Metadata"]
 Metadata --> Return["Return ProcessedFile"]
-style Start fill:#f9f,stroke:#333
-style Return fill:#bbf,stroke:#333
 ```
 
 
@@ -294,12 +292,6 @@ E --> K["This PDF file appears to be corrupted or invalid. Please try with a dif
 F --> L["DOCX processing is currently unavailable. Please convert your resume to PDF or TXT format."]
 G --> M["File type is not supported. Please upload PDF, DOCX, or TXT files."]
 H --> N["No text content could be extracted from the file"]
-style I fill:#ffebee,stroke:#c62828
-style J fill:#ffebee,stroke:#c62828
-style K fill:#ffebee,stroke:#c62828
-style L fill:#ffebee,stroke:#c62828
-style M fill:#ffebee,stroke:#c62828
-style N fill:#ffebee,stroke:#c62828
 ```
 
 

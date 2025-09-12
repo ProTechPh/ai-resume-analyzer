@@ -90,13 +90,6 @@ F --> I[mammoth Library]
 D --> J[Validation]
 D --> K[Metadata Generation]
 D --> L[Text Cleaning]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
-style D fill:#bbf,stroke:#333
-style E fill:#bbf,stroke:#333
-style F fill:#bbf,stroke:#333
-style G fill:#bbf,stroke:#333
 ```
 
 
@@ -178,9 +171,6 @@ HasContent --> |No| NoContentError["Throw No Content Error"]
 HasContent --> |Yes| GenerateMetadata["Generate Metadata"]
 GenerateMetadata --> CountWords["Count Words"]
 CountWords --> ReturnResult["Return ProcessedFile"]
-style Start fill:#4CAF50,stroke:#333
-style ReturnError fill:#F44336,stroke:#333
-style ReturnResult fill:#4CAF50,stroke:#333
 ```
 
 
@@ -283,12 +273,6 @@ Password --> |Yes| PasswordError["Return Password Protection Message"]
 Corrupted --> |Yes| CorruptedError["Return Corrupted File Message"]
 Scanned --> |Yes| ScannedError["Return Scanned PDF Guidance"]
 Other --> |Yes| GenericError["Return Generic Fallback Message"]
-style Start fill:#4CAF50,stroke:#333
-style ReturnText fill:#4CAF50,stroke:#333
-style PasswordError fill:#FF9800,stroke:#333
-style CorruptedError fill:#FF9800,stroke:#333
-style ScannedError fill:#FF9800,stroke:#333
-style GenericError fill:#FF9800,stroke:#333
 ```
 
 
@@ -308,14 +292,6 @@ D --> E[PDFProcessor]
 D --> F[mammoth]
 D --> G[FileReader]
 E --> H[unpdf]
-style A fill:#e0e0e0,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
-style D fill:#bbf,stroke:#333
-style E fill:#bbf,stroke:#333
-style F fill:#e0e0e0,stroke:#333
-style G fill:#e0e0e0,stroke:#333
-style H fill:#e0e0e0,stroke:#333
 ```
 
 

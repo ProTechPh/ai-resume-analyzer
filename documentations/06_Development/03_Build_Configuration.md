@@ -32,9 +32,6 @@ J[Tree Shaking] --> C
 K[Minification] --> E
 L[Gzip Compression] --> F
 end
-
-style A fill:#f9f,stroke:#333
-style G fill:#9f9,stroke:#333
 ```
 
 ### Build Commands

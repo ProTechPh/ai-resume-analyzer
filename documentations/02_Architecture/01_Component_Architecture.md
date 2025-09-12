@@ -122,13 +122,6 @@ Context --> Logic
 Logic --> OpenAI
 Utils --> Browser
 UI --> Utils
-style UI fill:#f0f8ff,stroke:#333
-style Logic fill:#e6f3ff,stroke:#333
-style Utils fill:#dceeff,stroke:#333
-style Context fill:#ffe4b5,stroke:#333
-style Query fill:#ffe4b5,stroke:#333
-style OpenAI fill:#ffb6c1,stroke:#333
-style Browser fill:#ffb6c1,stroke:#333
 ```
 
 
@@ -315,8 +308,6 @@ App --> UploadChunk
 App --> ResultsChunk
 Context --> FileProcessor
 Context --> AIAnalyzer
-style InitialBundle fill:#f0fff0,stroke:#333
-style LazyChunks fill:#fff0f0,stroke:#333
 ```
 
 
@@ -361,8 +352,6 @@ end
 AI --> API
 API --> OpenAI
 FileProcessor --> Browser
-style InternalServices fill:#e6f3ff,stroke:#333
-style ExternalAPIs fill:#ffb6c1,stroke:#333
 ```
 
 
@@ -392,10 +381,6 @@ Notify --> Log[Console Error Logging]
 Log --> End[Update UI State]
 Catch --> |No| Success[Update Success State]
 Success --> End
-style Try fill:#e0f7fa,stroke:#00695c
-style Handle,Notify,Log fill:#ffcdd2,stroke:#c62828
-style Success fill:#c8e6c9,stroke:#388e3c
-style End fill:#fff3e0,stroke:#f57c00
 ```
 
 

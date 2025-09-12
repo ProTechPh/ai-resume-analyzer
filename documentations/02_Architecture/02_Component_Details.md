@@ -47,9 +47,6 @@ C --> C1[UploadPage.tsx]
 C --> C2[AnalysisPage.tsx]
 C --> C3[ResultsPage.tsx]
 C --> C4[HomePage.tsx]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
 ```
 
 
@@ -98,10 +95,6 @@ ResultsPage --> RecommendationsList
 FileUpload --> LoadingSpinner
 AnalysisProgress --> LoadingSpinner
 EmptyState --> LoadingSpinner
-style App fill:#4ade80,stroke:#333
-style Layout fill:#4ade80,stroke:#333
-style LoadingSpinner fill:#4ade80,stroke:#333
-style EmptyState fill:#4ade80,stroke:#333
 ```
 
 

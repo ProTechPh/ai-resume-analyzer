@@ -38,11 +38,6 @@ Pages --> Context
 Context --> Services
 Services --> Utils
 Utils --> Utils
-style Components fill:#f9f,stroke:#333
-style Pages fill:#f9f,stroke:#333
-style Services fill:#bbf,stroke:#333
-style Utils fill:#bbf,stroke:#333
-style Context fill:#f96,stroke:#333
 ```
 
 
@@ -260,10 +255,6 @@ AIResumeAnalyzer --> APIClient
 exportUtils --> pdfExportUtils
 LazyAIResumeAnalyzer --> AIResumeAnalyzer
 LazyFileProcessor --> FileProcessor
-style AnalysisContext fill:#f96,stroke:#333
-style AIResumeAnalyzer fill:#bbf,stroke:#333
-style FileProcessor fill:#bbf,stroke:#333
-style exportUtils fill:#bbf,stroke:#333
 ```
 
 

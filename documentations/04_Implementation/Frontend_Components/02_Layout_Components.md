@@ -376,12 +376,6 @@ A --> C[Main Content Area]
 A --> D[Footer]
 C --> E[Outlet]
 E --> F[Page Components]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#f96,stroke:#333
-style D fill:#9f9,stroke:#333
-style E fill:#6f9,stroke:#333
-style F fill:#69f,stroke:#333
 classDef component fill:#eef,stroke:#666,stroke-width:2px;
 class A,B,C,D,E,F component;
 ```
@@ -570,16 +564,6 @@ C --> G[Content: Max Width 80rem]
 D --> H[Header: Hamburger Menu]
 D --> I[Footer: Single Column]
 D --> J[Content: Full Width with Padding]
-style A fill:#f9f,stroke:#333
-style B fill:#ff9,stroke:#333
-style C fill:#9f9,stroke:#333
-style D fill:#9f9,stroke:#333
-style E fill:#6f9,stroke:#333
-style F fill:#6f9,stroke:#333
-style G fill:#6f9,stroke:#333
-style H fill:#6f9,stroke:#333
-style I fill:#6f9,stroke:#333
-style J fill:#6f9,stroke:#333
 classDef layout fill:#eef,stroke:#666,stroke-width:2px;
 class C,D layout;
 classDef component fill:#ddf,stroke:#444;
@@ -691,12 +675,6 @@ E --> E1[aria-expanded]
 E --> E2[aria-hidden]
 F --> F1[Text color contrast]
 F --> F2[Interactive element contrast]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
-style D fill:#bbf,stroke:#333
-style E fill:#bbf,stroke:#333
-style F fill:#bbf,stroke:#333
 classDef category fill:#eef,stroke:#666,stroke-width:2px;
 class A category;
 classDef feature fill:#ddf,stroke:#444;
@@ -786,12 +764,6 @@ E --> E2[Responsive Spacing]
 F --> F1[Header]
 F --> F2[Footer]
 F --> F3[Layout]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#6f9,stroke:#333
-style D fill:#6f9,stroke:#333
-style E fill:#6f9,stroke:#333
-style F fill:#6f9,stroke:#333
 classDef system fill:#eef,stroke:#666,stroke-width:2px;
 class A,B system;
 classDef category fill:#ddf,stroke:#444;
@@ -887,12 +859,6 @@ E --> E1[Optimized logo]
 E --> E2[Proper dimensions]
 F --> F1[Small component size]
 F --> F2[Tree-shakable exports]
-style A fill:#f9f,stroke:#333
-style B fill:#bbf,stroke:#333
-style C fill:#bbf,stroke:#333
-style D fill:#bbf,stroke:#333
-style E fill:#bbf,stroke:#333
-style F fill:#bbf,stroke:#333
 classDef optimization fill:#eef,stroke:#666,stroke-width:2px;
 class A optimization;
 classDef strategy fill:#ddf,stroke:#444;

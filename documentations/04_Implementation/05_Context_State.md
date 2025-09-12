@@ -41,11 +41,6 @@ AnalysisContext --> LazyAnalyzer
 AnalysisContext --> SessionUtils
 LazyProcessor --> Types
 LazyAnalyzer --> Types
-style AnalysisContext fill:#4ECDC4,stroke:#333
-style Types fill:#45B7D1,stroke:#333
-style LazyProcessor fill:#96CEB4,stroke:#333
-style LazyAnalyzer fill:#FFEAA7,stroke:#333
-style SessionUtils fill:#DDA0DD,stroke:#333
 ```
 
 
@@ -85,14 +80,6 @@ G --> J[LazyAIAnalyzer]
 A --> K[Context Value]
 K --> L[useAnalysis Hook]
 L --> M[Consumer Components]
-style A fill:#4ECDC4,stroke:#333
-style C fill:#4ECDC4,stroke:#333
-style D fill:#45B7D1,stroke:#333
-style E fill:#96CEB4,stroke:#333
-style I fill:#FFEAA7,stroke:#333
-style J fill:#FFEAA7,stroke:#333
-style L fill:#DDA0DD,stroke:#333
-style M fill:#E6E6FA,stroke:#333
 ```
 
 
@@ -275,14 +262,6 @@ AnalysisContext --> sessionUtils
 LazyFileProcessor --> FileProcessor
 LazyAIAnalyzer --> AIResumeAnalyzer
 LazyAIAnalyzer --> OpenAISDK
-style AnalysisContext fill:#4ECDC4,stroke:#333
-style Types fill:#45B7D1,stroke:#333
-style LazyFileProcessor fill:#96CEB4,stroke:#333
-style LazyAIAnalyzer fill:#FFEAA7,stroke:#333
-style sessionUtils fill:#DDA0DD,stroke:#333
-style FileProcessor fill:#98FB98,stroke:#333
-style AIResumeAnalyzer fill:#F0E68C,stroke:#333
-style OpenAISDK fill:#F4A460,stroke:#333
 ```
 
 

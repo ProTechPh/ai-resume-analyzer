@@ -173,9 +173,6 @@ Parse --> Format["Format Results"]
 Format --> Return["Return AnalysisResults"]
 API -- Error --> Fallback["Return Mock Data"]
 Parse -- Parse Error --> Fallback
-style Start fill:#4CAF50,stroke:#388E3C
-style Return fill:#4CAF50,stroke:#388E3C
-style Fallback fill:#FF9800,stroke:#F57C00
 ```
 
 

@@ -42,12 +42,6 @@ G --> G3[StatusPage]
 H --> H1[PrivacyPolicyPage]
 H --> H2[TermsOfServicePage]
 H --> H3[CookiePolicyPage]
-
-style A fill:#f9f,stroke:#333
-style E fill:#bbf,stroke:#333
-style F fill:#9f9,stroke:#333
-style G fill:#ff9,stroke:#333
-style H fill:#f99,stroke:#333
 ```
 
 ### Page Export Structure (`src/pages/index.ts`)
