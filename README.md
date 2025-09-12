@@ -702,7 +702,8 @@ AnalysisContext
 #### **Required Environment Variables**
 ```env
 # AI Analysis Configuration
-VITE_FXN_API_KEY=your_function_network_api_key_here
+VITE_OPENROUTER_API_KEY=your_openrouter_api_key
+VITE_AI_MODEL=your_model_name
 ```
 
 #### **Optional Environment Variables**
@@ -783,7 +784,7 @@ If you encounter any issues or have questions:
 
 ## 🙏 Acknowledgments
 
-- [Function Network](https://function.network) for AI API services
+- [Openrouter API](https://openrouter.ai) for AI API services
 - [Tailwind CSS](https://tailwindcss.com) for the styling framework
 - [Heroicons](https://heroicons.com) for beautiful icons
 - [React](https://react.dev) and the amazing React ecosystem
