@@ -14,7 +14,7 @@ import { generateSessionId } from '../utils/sessionUtils';
 const initialState: AnalysisState = {
   sessionId: null,
   uploadedFile: null,
-  extractedText: '',
+  extractedText: '', // Keep for compatibility, but may not be used
   analysisResults: null,
   currentStep: 'upload',
   progress: 0,
@@ -97,8 +97,8 @@ export const AnalysisProvider: React.FC<AnalysisProviderProps> = ({ children }) 
   // Action creators
   const startAnalysis = async (options: AnalysisOptions): Promise<void> => {
     try {
-      if (!state.extractedText || !state.uploadedFile) {
-        throw new Error('No file or text available for analysis');
+      if (!state.uploadedFile) {
+        throw new Error('No file available for analysis');
       }
 
       // Generate session ID for this analysis session
@@ -106,8 +106,8 @@ export const AnalysisProvider: React.FC<AnalysisProviderProps> = ({ children }) 
       
       dispatch({ type: 'START_ANALYSIS', payload: { sessionId } });
       
-      // Start the AI analysis with lazy-loaded analyzer
-      const results = await lazyAIAnalyzer.analyzeResume(state.extractedText, options);
+      // Start the AI analysis with lazy-loaded analyzer using direct file analysis
+      const results = await lazyAIAnalyzer.analyzeResumeFile(state.uploadedFile, options);
       
       // Update results with correct session ID
       const updatedResults = {
@@ -139,7 +139,8 @@ export const AnalysisProvider: React.FC<AnalysisProviderProps> = ({ children }) 
         throw new Error(validation.error);
       }
       
-      // Process file and extract text with lazy-loaded processor
+      // Since we're sending files directly to AI, we'll only extract text for preview
+      // but the AI analysis will use the original file
       const { extractedText } = await lazyFileProcessor.processFile(file);
       
       dispatch({ 

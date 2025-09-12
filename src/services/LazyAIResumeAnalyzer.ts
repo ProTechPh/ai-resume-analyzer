@@ -19,7 +19,18 @@ export class LazyAIResumeAnalyzer {
   }
 
   /**
-   * Analyze resume with lazy-loaded AI dependencies
+   * Analyze resume file directly with lazy-loaded AI dependencies
+   */
+  async analyzeResumeFile(
+    file: File,
+    options: AnalysisOptions
+  ): Promise<AnalysisResults> {
+    const analyzer = await this.getAnalyzer();
+    return analyzer.analyzeResumeFile(file, options);
+  }
+
+  /**
+   * Analyze resume with lazy-loaded AI dependencies (backward compatibility)
    */
   async analyzeResume(
     resumeText: string,

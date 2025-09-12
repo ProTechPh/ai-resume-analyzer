@@ -1,44 +1,132 @@
-import OpenAI from 'openai';
-import { generateSessionId } from '../utils/sessionUtils';
 import type { AnalysisResults, AnalysisOptions } from '../types';
+import { generateSessionId } from '../utils/sessionUtils';
 
 class AIResumeAnalyzer {
-  private client: OpenAI;
+  private apiKey: string;
+  private model: string;
+  private baseURL: string;
+  private siteUrl: string;
+  private siteName: string;
 
   constructor() {
-    this.client = new OpenAI({
-      apiKey: import.meta.env.VITE_FXN_API_KEY || 'demo-key',
-      baseURL: 'https://api.function.network/v1',
-      dangerouslyAllowBrowser: true // Only for demo purposes
-    });
+    this.apiKey = import.meta.env.VITE_OPENROUTER_API_KEY || 'demo-key';
+    this.model = import.meta.env.VITE_AI_MODEL || 'openrouter/sonoma-sky-alpha';
+    this.baseURL = 'https://openrouter.ai/api/v1';
+    this.siteUrl = import.meta.env.VITE_SITE_URL || 'http://localhost:5173';
+    this.siteName = import.meta.env.VITE_SITE_NAME || 'AI Resume Analyzer';
   }
 
+  async analyzeResumeFile(
+    file: File, 
+    options: AnalysisOptions
+  ): Promise<AnalysisResults> {
+    try {
+      const systemPrompt = this.buildSystemPrompt(options);
+      const userPrompt = this.buildUserPrompt(options);
+      
+      // Convert file to base64 for OpenRouter API
+      const base64File = await this.fileToBase64(file);
+      const dataUrl = `data:${file.type};base64,${base64File}`;
+      
+      const response = await fetch(`${this.baseURL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'HTTP-Referer': this.siteUrl,
+          'X-Title': this.siteName,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: this.model,
+          messages: [
+            {
+              role: 'system',
+              content: systemPrompt
+            },
+            {
+              role: 'user',
+              content: [
+                {
+                  type: 'text',
+                  text: userPrompt
+                },
+                {
+                  type: 'file',
+                  file: {
+                    filename: file.name,
+                    file_data: dataUrl
+                  }
+                }
+              ]
+            }
+          ],
+          response_format: { type: "json_object" },
+          temperature: 0.7,
+          max_tokens: 4000
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.text();
+        console.error('API Error Details:', errorData);
+        throw new Error(`API request failed: ${response.status} - ${errorData}`);
+      }
+
+      const result = await response.json();
+      const analysisData = this.parseAIResponse(result.choices[0].message.content || '{}');
+      
+      return this.formatAnalysisResults(analysisData, generateSessionId());
+      
+    } catch (error) {
+      console.error('AI Analysis Error:', error);
+      
+      // Fallback to mock data if API fails
+      return this.getMockAnalysisResults(generateSessionId());
+    }
+  }
+
+  // Keep the old method for backward compatibility with text input
   async analyzeResume(
     resumeText: string, 
     options: AnalysisOptions
   ): Promise<AnalysisResults> {
     try {
       const systemPrompt = this.buildSystemPrompt(options);
-      const userPrompt = this.buildUserPrompt(resumeText, options);
+      const userPrompt = this.buildUserPromptWithText(resumeText, options);
 
-      const response = await this.client.chat.completions.create({
-        model: 'meta/llama-3.3-70b-instruct-fp8',
-        messages: [
-          {
-            role: 'system',
-            content: systemPrompt
-          },
-          {
-            role: 'user',
-            content: userPrompt
-          }
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.7,
-        max_tokens: 4000
+      const response = await fetch(`${this.baseURL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'HTTP-Referer': this.siteUrl,
+          'X-Title': this.siteName,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: this.model,
+          messages: [
+            {
+              role: 'system',
+              content: systemPrompt
+            },
+            {
+              role: 'user',
+              content: userPrompt
+            }
+          ],
+          response_format: { type: "json_object" },
+          temperature: 0.7,
+          max_tokens: 4000
+        })
       });
 
-      const analysisData = this.parseAIResponse(response.choices[0].message.content || '{}');
+      if (!response.ok) {
+        const errorData = await response.text();
+        throw new Error(`API request failed: ${response.status} - ${errorData}`);
+      }
+
+      const result = await response.json();
+      const analysisData = this.parseAIResponse(result.choices[0].message.content || '{}');
       
       return this.formatAnalysisResults(analysisData, generateSessionId());
     } catch (error) {
@@ -47,6 +135,35 @@ class AIResumeAnalyzer {
       // Fallback to mock data if API fails
       return this.getMockAnalysisResults(generateSessionId());
     }
+  }
+
+  /**
+   * Read text file content
+   */
+  private async readTextFile(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('Failed to read text file'));
+      reader.readAsText(file, 'UTF-8');
+    });
+  }
+
+  /**
+   * Convert file to base64 string
+   */
+  private async fileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result as string;
+        // Remove data URL prefix (data:mime/type;base64,)
+        const base64 = result.split(',')[1];
+        resolve(base64);
+      };
+      reader.onerror = () => reject(new Error('Failed to convert file to base64'));
+      reader.readAsDataURL(file);
+    });
   }
 
   /**
@@ -82,7 +199,22 @@ class AIResumeAnalyzer {
   }
 
   private buildSystemPrompt(options: AnalysisOptions): string {
-    return `You are an expert resume analyzer and career coach with over 15 years of experience in recruitment and career development. 
+    return `You are an expert resume analyzer and career coach with over 15 years of experience in recruitment and career development. You can analyze resume documents in various formats (PDF, DOCX, TXT) directly.
+
+Your task is to provide comprehensive resume analysis including:
+1. Overall quality assessment (0-100 score)
+2. Category-specific scores for: content, formatting, atsCompatibility, skills, experience
+3. Detailed, actionable recommendations prioritized by impact
+4. Skills analysis with detected skills and recommendations
+5. ATS compatibility assessment
+6. Industry-specific insights
+
+Analysis Configuration:
+- Include Skills Analysis: ${options.includeSkillsAnalysis}
+- Include ATS Check: ${options.includeATSCheck}
+- Include Industry Insights: ${options.includeIndustryInsights}
+- Target Industry: ${options.targetIndustry || 'General'}
+- Experience Level: ${options.experienceLevel} 
 
 Your task is to provide comprehensive resume analysis including:
 1. Overall quality assessment (0-100 score)
@@ -167,7 +299,27 @@ Provide your response in the following JSON format:
 }`;
   }
 
-  private buildUserPrompt(resumeText: string, options: AnalysisOptions): string {
+  private buildUserPrompt(options: AnalysisOptions): string {
+    let prompt = `Please analyze the resume document I've uploaded and provide a comprehensive analysis.\n\n`;
+    
+    if (options.jobDescription) {
+      prompt += `Target job description:\n${options.jobDescription}\n\n`;
+    }
+    
+    prompt += `Please provide a comprehensive analysis considering:
+- Content quality and structure
+- Formatting and readability
+- ATS compatibility
+- Skills assessment for ${options.targetIndustry || 'general'} industry
+- Experience presentation
+- Industry-specific recommendations for ${options.experienceLevel} level professionals
+
+Return your analysis in the specified JSON format. Focus on actionable, specific recommendations that can immediately improve the resume's effectiveness.`;
+
+    return prompt;
+  }
+
+  private buildUserPromptWithText(resumeText: string, options: AnalysisOptions): string {
     let prompt = `Please analyze the following resume:\n\n${resumeText}\n\n`;
     
     if (options.jobDescription) {

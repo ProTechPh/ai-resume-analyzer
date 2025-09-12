@@ -139,7 +139,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
     if (isLoading || uploadStatus === 'uploading') {
       return {
         title: 'Processing your resume...',
-        subtitle: 'Please wait while we extract the text.'
+        subtitle: 'Please wait while we prepare your file for direct AI analysis.'
       };
     }
     
@@ -199,8 +199,8 @@ const FileUpload: React.FC<FileUploadProps> = ({
         <ul className="text-sm text-blue-800 space-y-1">
           <li>• Resume should be in PDF, DOCX, or TXT format</li>
           <li>• File size should be less than {formatFileSize(maxSize)}</li>
-          <li>• Ensure text is readable and not password-protected</li>
-          <li>• For best results, use a standard resume format</li>
+          <li>• Documents are analyzed directly by AI without text extraction</li>
+          <li>• For best results, use a well-formatted resume</li>
         </ul>
       </div>
 
