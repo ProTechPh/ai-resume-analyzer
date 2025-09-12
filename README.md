@@ -1,5 +1,7 @@
 # AI Resume Analyzer Documentation
 
+🌐 **Live Application**: [https://ai-resume-analyzer.protech.works](https://ai-resume-analyzer.protech.works)
+
 Welcome to the comprehensive documentation for the AI Resume Analyzer application. This documentation provides detailed information about the project structure, implementation details, and usage guidelines.
 
 > **Note**: For the full project README with installation instructions and usage guide, see the complete project documentation in the `documentations/` folder.
