@@ -291,7 +291,7 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/ai-resume-analyzer.git
+   git clone https://github.com/ProTechPh/ai-resume-analyzer.git
    cd ai-resume-analyzer
    ```
 
@@ -309,7 +309,7 @@ Welcome to the comprehensive documentation for the AI Resume Analyzer applicatio
    Edit `.env` and add your configuration:
    ```env
    # Required: Openrouter API key for AI analysis
-   VITE_FXN_API_KEY=your_function_network_api_key_here
+   VITE_OPENROUTER_API_KEY=your_openrouter_api_key
    
    # Optional: Additional configuration
    VITE_API_BASE_URL=http://localhost:3000
@@ -340,7 +340,7 @@ pnpm dev
 
 ### **Obtaining Openrouter API Key**
 
-1. Visit [Function Network](https://function.network)
+1. Visit [Openrouter](https://openrouter.ai)
 2. Create an account or sign in
 3. Navigate to API Keys section
 4. Generate a new API key for resume analysis
@@ -350,7 +350,7 @@ pnpm dev
 
 | Variable | Required | Description | Default |
 |----------|----------|-------------|----------|
-| `VITE_FXN_API_KEY` | ✅ | Openrouter API key | - |
+| `VITE_OPENROUTER_API_KEY` | ✅ | Openrouter API key | - |
 | `VITE_API_BASE_URL` | ❌ | Backend API base URL | - |
 | `VITE_DEBUG_MODE` | ❌ | Enable debug logging | `false` |
 | `VITE_MAX_FILE_SIZE` | ❌ | Maximum file size (bytes) | `10485760` |
