@@ -58,7 +58,6 @@ const DetailedReportPage: React.FC = () => {
       
       toast.success('PDF report generated successfully!', { id: 'pdf-export' });
     } catch (error) {
-      console.error('PDF export error:', error);
       toast.error('Failed to generate PDF report', { id: 'pdf-export' });
     }
   };

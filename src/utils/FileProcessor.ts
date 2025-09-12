@@ -83,13 +83,13 @@ class FileProcessor {
    */
   private async extractFromPDF(file: File): Promise<string> {
     try {
-      console.log('Starting PDF processing with unpdf for file:', file.name, 'Size:', file.size);
+      // Starting PDF processing with unpdf
       const result = await pdfProcessor.extractText(file);
       
-      console.log('PDF processing completed successfully using:', result.metadata?.processingMethod);
+      // PDF processing completed successfully
       return result.text;
     } catch (error) {
-      console.error('PDF processing failed:', error);
+      // PDF processing failed
       
       // The PDFProcessor now provides comprehensive error messages
       // Just pass them through as they already include helpful instructions
@@ -108,12 +108,12 @@ class FileProcessor {
       const result = await mammothLib.extractRawText({ arrayBuffer });
       
       if (result.messages.length > 0) {
-        console.warn('DOCX extraction warnings:', result.messages);
+        // DOCX extraction warnings exist
       }
       
       return result.value;
     } catch (error) {
-      console.error('DOCX extraction failed:', error);
+      // DOCX extraction failed
       throw new Error('Unable to process DOCX file. Please convert to PDF or TXT format and try again.');
     }
   }

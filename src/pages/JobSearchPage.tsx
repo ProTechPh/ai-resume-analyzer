@@ -271,7 +271,6 @@ export const JobSearchPage: React.FC<JobSearchPageProps> = ({
             <button
               onClick={() => {
                 // Could navigate to a saved jobs page or show modal
-                console.log('View saved jobs:', savedJobs);
               }}
               className="w-full text-sm bg-blue-600 text-white py-2 px-3 rounded hover:bg-blue-700 transition-colors"
             >

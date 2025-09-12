@@ -70,7 +70,6 @@ const ResultsPage: React.FC = () => {
       
       toast.success(`Report exported as ${format.toUpperCase()}`, { id: 'export-toast' });
     } catch (error) {
-      console.error('Export error:', error);
       toast.error('Failed to export report', { id: 'export-toast' });
     }
   };

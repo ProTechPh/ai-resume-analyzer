@@ -29,7 +29,7 @@ class MultiProviderJobSearchService {
     this.theirstackApiKey = import.meta.env.VITE_THEIRSTACK_API_KEY;
     
     if (!this.theirstackApiKey) {
-      console.warn('TheirStack API credentials not found');
+      // TheirStack API credentials not found
     }
 
     // Setup TheirStack client only
@@ -50,12 +50,7 @@ class MultiProviderJobSearchService {
     this.theirstackAxios.interceptors.response.use(
       (response) => response,
       (error) => {
-        console.error('TheirStack API Error Details:', {
-          status: error.response?.status,
-          statusText: error.response?.statusText,
-          url: error.config?.url,
-          data: error.response?.data
-        });
+        // TheirStack API Error Details logged
         return Promise.reject(error);
       }
     );
@@ -70,14 +65,13 @@ class MultiProviderJobSearchService {
     _country: string = this.defaultCountry
   ): Promise<JobSearchResults> {
     // Use only TheirStack API
-    console.log('🔍 Searching jobs using TheirStack API only');
-    console.log('🔍 Search criteria:', JSON.stringify(criteria, null, 2));
+    // Searching jobs using TheirStack API only
 
     try {
       const jobs = await this.searchTheirStack(criteria);
       
       if (jobs.length === 0) {
-        console.warn('❌ TheirStack search returned no results');
+        // TheirStack search returned no results
         // Still return the structure, don't throw an error
         return {
           results: [],
@@ -87,11 +81,10 @@ class MultiProviderJobSearchService {
         };
       }
 
-      console.log(`✅ TheirStack search successful: ${jobs.length} jobs found`);
+      // TheirStack search successful
       
       // Remove duplicates (though unlikely with single provider)
       const uniqueJobs = this.removeDuplicateJobs(jobs);
-      console.log(`🔄 After deduplication: ${uniqueJobs.length} unique jobs`);
 
       // Sort by relevance or date
       const sortedJobs = this.sortJobs(uniqueJobs, criteria.sort_by || 'relevance');
@@ -103,7 +96,7 @@ class MultiProviderJobSearchService {
         __CLASS__: 'JobSearchResults',
       };
     } catch (error) {
-      console.error('❌ Error in TheirStack job search:', error);
+      // Error in TheirStack job search
       
       // Return empty results on error instead of throwing
       return {
@@ -124,17 +117,17 @@ class MultiProviderJobSearchService {
     try {
       // First attempt with specific parameters
       const params = this.buildTheirStackParams(criteria);
-      console.log('🔍 Attempting TheirStack search with params:', JSON.stringify(params, null, 2));
+      // Attempting TheirStack search with params
       
       const response = await this.theirstackAxios.post<TheirStackResponse>('/jobs/search', params);
       
       if (response.data.data && response.data.data.length > 0) {
-        console.log(`✅ TheirStack returned ${response.data.data.length} jobs`);
+        // TheirStack returned jobs
         return response.data.data.map(job => this.convertTheirStackJob(job));
       }
       
       // If no results, try a broader search without technology filters
-      console.log('⚠️ No results with technology filters, trying broader search...');
+      // No results with technology filters, trying broader search...
       const broaderParams = {
         page: params.page,
         limit: 5, // Always limit to 5 results
@@ -147,18 +140,18 @@ class MultiProviderJobSearchService {
         })
       };
       
-      console.log('🔍 Trying broader search:', JSON.stringify(broaderParams, null, 2));
+      // Trying broader search
       const broaderResponse = await this.theirstackAxios.post<TheirStackResponse>('/jobs/search', broaderParams);
       
       if (broaderResponse.data.data && broaderResponse.data.data.length > 0) {
-        console.log(`✅ Broader search returned ${broaderResponse.data.data.length} jobs`);
+        // Broader search returned jobs
         return broaderResponse.data.data.map(job => this.convertTheirStackJob(job));
       }
       
-      console.log('❌ No results found even with broader search');
+      // No results found even with broader search
       return [];
     } catch (error) {
-      console.error('❌ TheirStack API error:', error);
+      // TheirStack API error
       throw error;
     }
   }
@@ -184,7 +177,7 @@ class MultiProviderJobSearchService {
 
     // Check if same request is already in progress
     if (this.activeRequests.has(requestKey)) {
-      console.log('🔄 Reusing existing request for same parameters');
+      // Reusing existing request for same parameters
       return this.activeRequests.get(requestKey)!;
     }
 
@@ -211,10 +204,9 @@ class MultiProviderJobSearchService {
   ): Promise<JobRecommendation[]> {
     try {
       // Use only TheirStack API for job recommendations
-      console.log('🎯 Getting job recommendations from TheirStack API only');
+      // Getting job recommendations from TheirStack API only
       
       const skillKeywords = userSkills.map(skill => skill.name).join(' ');
-      console.log('🔍 Using skills for search:', skillKeywords);
       
       const searchCriteria: JobSearchCriteria = {
         keywords: skillKeywords,
@@ -224,7 +216,6 @@ class MultiProviderJobSearchService {
         full_time: options.jobTypes.includes('full_time'),
       };
       
-      console.log('🔍 Search criteria:', searchCriteria);
 
       const searchResults = await this.searchJobs(searchCriteria, 'theirstack', this.defaultCountry);
       
@@ -239,7 +230,7 @@ class MultiProviderJobSearchService {
         .sort((a, b) => b.matchScore - a.matchScore)
         .slice(0, 5); // Always limit to exactly 5 jobs
     } catch (error) {
-      console.error('❌ Error getting job recommendations:', error);
+      // Error getting job recommendations
       
       // Return empty recommendations on error
       return [];
@@ -343,7 +334,7 @@ class MultiProviderJobSearchService {
       }
     }
 
-    console.log('🔧 TheirStack parameters:', JSON.stringify(params, null, 2));
+    // TheirStack parameters prepared
     return params;
   }
 
@@ -594,7 +585,8 @@ class MultiProviderJobSearchService {
   async getLocationSuggestions(_query: string, _country: string = this.defaultCountry): Promise<LocationSuggestion[]> {
     // TheirStack API doesn't provide location suggestions
     // Return empty array to prevent errors in components that use this
-    console.warn('Location suggestions not available with TheirStack API');
+    // TheirStack API doesn't provide location suggestions
+    // Return empty array to prevent errors in components that use this
     return [];
   }
 
@@ -603,7 +595,7 @@ class MultiProviderJobSearchService {
    */
   async testTheirStackConnection(): Promise<any> {
     try {
-      console.log('🔍 Testing TheirStack API connection...');
+      // Testing TheirStack API connection...
       const testParams = {
         page: 0,
         limit: 5,
@@ -612,24 +604,18 @@ class MultiProviderJobSearchService {
         job_title_pattern_or: ['developer']
       };
       
-      console.log('🔧 Test parameters:', JSON.stringify(testParams, null, 2));
+      // Test parameters prepared
       const response = await this.theirstackAxios.post('/jobs/search', testParams);
       
-      console.log('✅ API Response Status:', response.status);
-      console.log('✅ API Response Data Structure:', {
-        hasData: !!response.data,
-        hasDataArray: !!response.data?.data,
-        dataLength: response.data?.data?.length || 0,
-        metadata: response.data?.metadata || 'No metadata'
-      });
+      // API Response received
       
       if (response.data?.data?.length > 0) {
-        console.log('📄 Sample job structure:', JSON.stringify(response.data.data[0], null, 2));
+        // Sample job structure available
       }
       
       return response.data;
     } catch (error) {
-      console.error('❌ TheirStack test connection failed:', error);
+      // TheirStack test connection failed
       return null;
     }
   }
@@ -641,7 +627,7 @@ export const multiProviderJobSearchService = new MultiProviderJobSearchService()
 // Add debug method to window for testing
 if (typeof window !== 'undefined') {
   (window as any).testTheirStackAPI = () => multiProviderJobSearchService.testTheirStackConnection();
-  console.log('🔧 Debug helper added: Run testTheirStackAPI() in console to test the API connection');
+  // Debug helper added: Run testTheirStackAPI() in console to test the API connection
 }
 
 export default MultiProviderJobSearchService;

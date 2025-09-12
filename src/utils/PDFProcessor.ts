@@ -8,7 +8,7 @@ export class PDFProcessor {
     file: File
   ): Promise<{ text: string; metadata: any }> {
     try {
-      console.log('Starting PDF text extraction with unpdf...');
+      // Starting PDF text extraction with unpdf...
       
       // Convert file to array buffer
       const arrayBuffer = await file.arrayBuffer();
@@ -17,7 +17,7 @@ export class PDFProcessor {
       const result = await extractText(new Uint8Array(arrayBuffer), { mergePages: true });
       const { text, totalPages } = result;
       
-      console.log(`PDF processed successfully: ${text?.length || 0} characters from ${totalPages} pages`);
+      // PDF processed successfully
       
       // Ensure text is a string and has meaningful content
       if (!text || typeof text !== 'string' || text.trim().length < 10) {
@@ -34,7 +34,7 @@ export class PDFProcessor {
         }
       };
     } catch (error) {
-      console.error('PDF processing failed:', error);
+      // PDF processing failed
       
       // Provide specific error messages
       if (error instanceof Error) {
