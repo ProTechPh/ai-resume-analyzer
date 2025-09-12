@@ -137,17 +137,7 @@ class AIResumeAnalyzer {
     }
   }
 
-  /**
-   * Read text file content
-   */
-  private async readTextFile(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = () => reject(new Error('Failed to read text file'));
-      reader.readAsText(file, 'UTF-8');
-    });
-  }
+
 
   /**
    * Convert file to base64 string
