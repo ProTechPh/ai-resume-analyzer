@@ -73,7 +73,7 @@ export const JobSearchFilters: React.FC<JobSearchFiltersProps> = ({
                   disabled={true}
                 />
                 <span className="text-sm font-medium text-gray-700">
-                  Premium Sources (TheirStack)
+                  Premium Sources
                 </span>
                 <span className="ml-2 text-xs text-gray-500">
                   LinkedIn, Glassdoor, Indeed, and 16+ premium sources
